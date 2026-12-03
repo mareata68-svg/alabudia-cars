@@ -43,3 +43,95 @@ function renderSocial() {
   document.head.appendChild(st);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderSocial); else renderSocial();
 })();
+
+/* ===== ניהול האתר מטבלת Google Sheets =====
+   SITE_SHEET = הקישור לטבלה (שיתוף: "כל מי שיש לו הקישור – צופה").
+   ריק = האתר משתמש ברכבים שכתובים בקוד. */
+const SITE_SHEET = "";
+
+function parseCSV(t) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(f); f = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+/* קישור לתמונה: נתיב מקומי, קישור ישיר, או קישור שיתוף מ-Google Drive */
+function imgUrl(s) {
+  const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+  return m ? `https://lh3.googleusercontent.com/d/${m[1]}=w1400` : s;
+}
+const splitList = s => (s || "").split(/,(?!\d)|\n|;/).map(x => x.trim()).filter(Boolean);
+const toNum = s => +String(s || "").replace(/[^\d.]/g, "") || 0;
+function testDate(s) {
+  s = (s || "").trim(); const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return s;
+  const mo = m[1] === "1" || m[1] === "01" ? m[2] : m[1];
+  return mo.padStart(2, "0") + "/" + m[3];
+}
+function tiktokInfo(s) {
+  s = (s || "").trim(); if (!s) return { id: "", link: "" };
+  const m = s.match(/\/(?:video|photo)\/(\d{10,})/) || s.match(/^(\d{10,})$/);
+  return { id: m ? m[1] : "", link: /^https?:/.test(s) ? s : (m ? `https://www.tiktok.com/@aadel._.reata/video/${m[1]}` : "") };
+}
+
+/* מחזיר {cars, sold, msgs} מהטבלה, או null אם אין טבלה / אין חיבור */
+async function loadSiteData() {
+  if (!SITE_SHEET) return null;
+  const id = (SITE_SHEET.match(/\/d\/([\w-]{20,})/) || [])[1];
+  const url = id ? `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}` : SITE_SHEET;
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 4000);
+    const res = await fetch(url, { signal: ctl.signal, cache: "no-store" }); clearTimeout(tm);
+    if (!res.ok) return null;
+    const rows = parseCSV(await res.text()).filter(r => r.some(x => x.trim()));
+    const head = rows.shift().map(h => h.trim());
+    const col = name => head.findIndex(h => h.startsWith(name));
+    const C = { type: col("סוג"), make: col("יצרן"), model: col("דגם"), year: col("שנה"), km: col("קילומטר"), hand: col("יד"), price: col("מחיר"),
+      test: col("טסט"), imgs: col("תמונות"), tiktok: col("טיקטוק"), desc: col("תיאור"), tags: col("תגיות"), trim: col("גרסה"), gear: col("גיר"),
+      fuel: col("דלק"), engine: col("מנוע"), hp: col("כוח"), color: col("צבע"), owner: col("בעלות"), hot: col("מבוקש") };
+    const v = (r, k) => (C[k] >= 0 ? (r[C[k]] || "") : "").trim();
+    const out = { cars: [], sold: [], msgs: [] };
+    rows.forEach(r => {
+      const type = v(r, "type");
+      if (type.startsWith("הודע")) { const t = v(r, "desc") || v(r, "make"); if (t) out.msgs.push(t); return; }
+      if (!v(r, "make") && !v(r, "model")) return;
+      const imgs = v(r, "imgs").split(/[\s,]+/).filter(Boolean).map(imgUrl), tt = tiktokInfo(v(r, "tiktok"));
+      if (type.startsWith("נמכר")) {
+        out.sold.push({ make: v(r, "make"), model: v(r, "model"), year: toNum(v(r, "year")) || "", src: imgs[0] || "", good: v(r, "desc"),
+          chips: splitList(v(r, "tags")), tiktok: tt.id, tiktokLink: tt.link });
+      } else if (type.startsWith("למכיר") || !type) {
+        out.cars.push({ id: out.cars.length + 1, make: v(r, "make"), model: v(r, "model"), trim: v(r, "trim"), year: toNum(v(r, "year")) || "",
+          km: toNum(v(r, "km")), price: toNum(v(r, "price")), hand: toNum(v(r, "hand")), owner: v(r, "owner"), gear: v(r, "gear"), fuel: v(r, "fuel"),
+          engine: v(r, "engine"), hp: toNum(v(r, "hp")), test: testDate(v(r, "test")), color: v(r, "color"), hot: /^(כן|v|✓|x)$/i.test(v(r, "hot")),
+          tags: splitList(v(r, "tags")), feats: splitList(v(r, "desc")), imgs, tiktok: tt.id, tiktokLink: tt.link });
+      }
+    });
+    return out;
+  } catch (e) { return null; }
+}
+
+/* פס הודעות בראש העמוד */
+function showMessages(msgs) {
+  if (!msgs || !msgs.length) return;
+  const st = document.createElement("style");
+  st.textContent = `.ann{background:linear-gradient(90deg,#ff6b2c,#ff9a3c);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:9px 44px;position:relative;z-index:60;line-height:1.4}
+.ann span{display:inline-block;transition:opacity .4s}.ann button{position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.15);border:0;color:#fff;width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:15px}`;
+  document.head.appendChild(st);
+  const bar = document.createElement("div"); bar.className = "ann"; bar.setAttribute("role", "status");
+  bar.innerHTML = `<span></span><button aria-label="סגירה">✕</button>`;
+  const sp = bar.querySelector("span"); let i = 0; sp.textContent = msgs[0];
+  bar.querySelector("button").onclick = () => bar.remove();
+  document.body.prepend(bar);
+  if (msgs.length > 1) setInterval(() => { sp.style.opacity = 0; setTimeout(() => { i = (i + 1) % msgs.length; sp.textContent = msgs[i]; sp.style.opacity = 1; }, 400); }, 5000);
+}
+const NO_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#1d2d44"/><text x="200" y="160" fill="#fff" font-family="Arial" font-size="26" text-anchor="middle">תמונות בקרוב</text></svg>');
+
+/* אפליקציה בטלפון (הוספה למסך הבית) */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

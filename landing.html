@@ -209,6 +209,13 @@ footer{background:#070a12;color:rgba(255,255,255,.5);font-size:13px;padding:22px
 }
 @media (max-width:480px){.top a.phone span{display:none}.hero p{font-size:17px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1321">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אלעבודיה">
 </head>
 <body>
 
@@ -355,6 +362,7 @@ footer{background:#070a12;color:rgba(255,255,255,.5);font-size:13px;padding:22px
 
 <script src="site.js"></script>
 <script>
+function boot(DATA){
 function shade(hex,amt){let n=parseInt(hex.slice(1),16);const f=v=>Math.min(255,Math.max(0,v+amt));return'#'+((1<<24)+(f(n>>16)<<16)+(f((n>>8)&255)<<8)+f(n&255)).toString(16).slice(1);}
 function carSVG(color,body,uid){
   const dark=shade(color,-45),light=shade(color,40);
@@ -375,17 +383,18 @@ function carSVG(color,body,uid){
   ${wheel(110)}${wheel(358)}</svg>`;
 }
 const fmt=n=>"₪"+n.toLocaleString("he-IL");
-const FEATURED=[
+let FEATURED=[
   {id:1,make:"סקודה",model:"סופרב L&K 4X4",year:2016,km:193000,hand:3,price:69999,tiktok:"7709229969649454357"},
   {id:2,make:"סקודה",model:"סופרב 1.8 טורבו",year:2017,km:160000,hand:2,price:0,tiktok:"7708345016539811092"},
   {id:3,make:"אינפיניטי",model:"Q50 Premium",year:2016,km:180000,hand:1,price:0,tiktok:"7706625100501552436"},
   {id:4,make:"סקודה",model:"אוקטביה 1.4 TSI",year:2018,km:138000,hand:2,price:0,tiktok:"7700573481674476820"},
 ];
+if(DATA&&DATA.cars.length) FEATURED=DATA.cars.slice().reverse().slice(0,4);
 document.getElementById("heroCar").innerHTML=carSVG("#ff6b2c","suv","hero");
 document.getElementById("sideCar").innerHTML=carSVG("#ffffff","sedan","side");
 document.getElementById("cars").innerHTML=FEATURED.map((c,i)=>`<div class="fcar reveal">
-  <div class="img"><img src="images/lot/car${c.id}-cover.jpg" alt="${c.make} ${c.model}" loading="lazy"></div>
-  <h3>${c.make} ${c.model}</h3><div class="meta">${c.year} · ${c.km.toLocaleString("he-IL")} ק"מ · יד ${c.hand} · <a href="https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}" target="_blank" rel="noopener" style="background:none;padding:0;text-decoration:underline">סרטון ▶</a></div>
+  <div class="img"><img src="${c.imgs?(c.imgs.find(u=>u.includes("-cover."))||c.imgs[0]||NO_PHOTO):"images/lot/car"+c.id+"-cover.jpg"}" alt="${c.make} ${c.model}" loading="lazy"></div>
+  <h3>${c.make} ${c.model}</h3><div class="meta">${[c.year,c.km?c.km.toLocaleString("he-IL")+' ק"מ':"",c.hand?"יד "+c.hand:""].filter(Boolean).join(" · ")}${c.tiktok||c.tiktokLink?` · <a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener" style="background:none;padding:0;text-decoration:underline">סרטון ▶</a>`:""}</div>
   <div class="row"><div class="pr">${c.price?fmt(c.price):"מחיר בשיחה"}<small>${c.price?"מחיר מבוקש":"התקשרו לפרטים"}</small></div>
   <a href="https://wa.me/972535600042?text=${encodeURIComponent("מתעניין/ת ב"+c.make+" "+c.model+" "+c.year)}" target="_blank" rel="noopener">מעוניין/ת ←</a></div></div>`).join("");
 
@@ -398,7 +407,7 @@ document.getElementById("leadForm").addEventListener("submit",e=>{
   f.style.display="none";document.getElementById("done").style.display="block";
 });
 
-const SOLD=[
+let SOLD=[
   {make:"טויוטה", model:"היילקס", year:2020, img:"sold1", good:"לבן, קשוח, מרשים ומלא נוכחות", chips:["טנדר","לבן"], tiktok:"7695388943201602824"},
   {make:"מאזדה", model:"3 Spirit", year:2021, img:"sold3", good:"יד ראשונה פרטית – 63,000 ק״מ בלבד", chips:["יד ראשונה","2.0 בנזין"], tiktok:"7672813250085408020"},
   {make:"מרצדס", model:"CLS 350", year:2013, img:"sold4", good:"יוקרה, עוצמה ועיצוב ספורטיבי", chips:["טסט 4/2027","יד 3"], tiktok:"7665776028651965717"},
@@ -406,12 +415,13 @@ const SOLD=[
   {make:"טויוטה", model:"קורולה", year:2014, img:"sold2", good:"אמינות, חיסכון וראש שקט", chips:["1.6 בנזין","יד 3"], tiktok:"7676789319499140372"},
   {make:"סקודה", model:"אוקטביה 1.4 TSI", year:2018, img:"sold6", good:"רכב יפה, חסכוני וחזק", chips:["יד 2","143,000 ק״מ"], tiktok:"7657252284866268436"},
 ];
+if(DATA&&DATA.sold.length) SOLD=DATA.sold;
 (()=>{
   const track=document.querySelector("#soldTrack"), dots=document.querySelector("#soldDots");
   track.innerHTML=SOLD.map(c=>`<article class="scard">
-    <div class="im"><img src="images/sold/${c.img}.jpg" alt="${c.make} ${c.model} ${c.year} – נמכר" loading="lazy"><span class="stamp">נמכר ✓</span><span class="yr">${c.year}</span></div>
+    <div class="im"><img src="${c.src||(c.img?"images/sold/"+c.img+".jpg":NO_PHOTO)}" alt="${c.make} ${c.model} ${c.year} – נמכר" loading="lazy"><span class="stamp">נמכר ✓</span>${c.year?`<span class="yr">${c.year}</span>`:""}</div>
     <div class="bd2"><h3>${c.make} ${c.model}</h3><div class="good">${c.good}</div>
-    <div class="chips2">${c.chips.map(x=>`<span>${x}</span>`).join("")}<span><a href="https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}" target="_blank" rel="noopener">▶ טיקטוק</a></span></div></div>
+    <div class="chips2">${c.chips.map(x=>`<span>${x}</span>`).join("")}${c.tiktok||c.tiktokLink?`<span><a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener">▶ טיקטוק</a></span>`:""}</div></div>
   </article>`).join("");
   dots.innerHTML=SOLD.map((_,i)=>`<button aria-label="רכב ${i+1}"></button>`).join("");
   const cards=[...track.children], dotBtns=[...dots.children];
@@ -437,6 +447,8 @@ const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
   const tick=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("he-IL")+(p===1&&to>1000?"+":"");if(p<1)requestAnimationFrame(tick);};
   requestAnimationFrame(tick);co.unobserve(el);}),{threshold:.5});
 document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+}
+loadSiteData().then(d=>{showMessages(d&&d.msgs);boot(d);});
 </script>
 </body>
 </html>

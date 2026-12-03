@@ -195,6 +195,8 @@ section{padding:70px 0}
 .gallery{background:#0d1321;border-radius:0 26px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}
 .g-main{aspect-ratio:3/4;max-height:62vh;border-radius:16px;overflow:hidden;background:#000;display:grid;place-items:center}
 .g-main img{width:100%;height:100%;object-fit:contain}
+.vid{margin-top:14px}.vid-btn{width:100%;padding:13px;border-radius:14px;border:2px dashed #c9c4b8;background:#faf8f3;font:inherit;font-weight:800;cursor:pointer}.vid-btn:hover{border-color:var(--accent);color:var(--accent)}
+.vid iframe{width:100%;max-width:340px;height:600px;border:0;border-radius:16px;display:block;margin:auto;background:#000}
 .g-thumbs{display:flex;gap:8px;overflow-x:auto}
 .g-t{flex:none;width:62px;height:82px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#000;opacity:.6}
 .g-t.on{border-color:var(--accent);opacity:1}
@@ -371,6 +373,13 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   .search-box{grid-template-columns:1fr}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1321">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="images/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אלעבודיה">
 </head>
 <body>
 
@@ -554,10 +563,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <script src="site.js"></script>
 <script>
+function boot(DATA){
 /* ---------- Data ---------- */
 /* ===== המלאי – רכבים אמיתיים מהמגרש (מתוך הטיקטוק של אלעבודיה) =====
    price: 0 = "מחיר בשיחה". photos: מספר התמונות בתיקייה images/lot (car<id>-1.jpg …). tiktok: מספר הסרטון. */
-const CARS = [
+let CARS = [
   {id:1, make:"סקודה", model:"סופרב L&K 4X4", trim:"2.0 טורבו · 280 כ״ס", year:2016, km:193000, price:69999, hand:3, owner:"", gear:"אוטומטי", fuel:"בנזין", engine:"2.0 טורבו", hp:280, test:"", color:"אפור", hot:true,
    tags:["מנהלים","4X4"], feats:["הנעה כפולה 4X4","280 כוחות סוס","רמת גימור L&K המפוארת","סאנרוף"], photos:4, tiktok:"7709229969649454357"},
   {id:2, make:"סקודה", model:"סופרב", trim:"1.8 טורבו", year:2017, km:160000, price:0, hand:2, owner:"", gear:"", fuel:"בנזין", engine:"1.8 טורבו", hp:0, test:"08/2027", color:"לבן",
@@ -567,6 +577,7 @@ const CARS = [
   {id:4, make:"סקודה", model:"אוקטביה", trim:"1.4 TSI · צורה חדשה", year:2018, km:138000, price:0, hand:2, owner:"פרטית", gear:"", fuel:"בנזין", engine:"1.4 TSI טורבו", hp:0, test:"12/2027", color:"",
    tags:["משפחתי","פול אופציה"], feats:["פול אופציה","פנים מפואר, רמת גימור גבוהה","ריפודי עור","מזגן מפוצל","מערכת מולטימדיה","חיישני חניה","טסט עד 12/2027"], photos:4, tiktok:"7700573481674476820"},
 ];
+if(DATA&&DATA.cars.length) CARS=DATA.cars;
 const BG = ["#e9e5dc","#dfe6ee","#ece3e7","#e2eadf","#efe6d8","#e3e1ee"];
 
 /* ---------- Car illustration (original SVG) ---------- */
@@ -608,9 +619,9 @@ function carSVG(color, body="sedan", uid="c"){
 }
 
 /* ---------- Photos ---------- */
-const cover=c=>`images/lot/car${c.id}-cover.jpg`;
-const photo=(c,k)=>`images/lot/car${c.id}-${k}.jpg`;
-const tiktokUrl=c=>`https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}`;
+const cover=c=>c.imgs?(c.imgs.find(u=>u.includes("-cover."))||c.imgs[0]||NO_PHOTO):`images/lot/car${c.id}-cover.jpg`;
+const gallery=c=>{if(!c.imgs)return Array.from({length:c.photos},(_,k)=>`images/lot/car${c.id}-${k+1}.jpg`);const g=c.imgs.filter(u=>!u.includes("-cover."));return g.length?g:[cover(c)];};
+const tiktokUrl=c=>c.tiktokLink||(c.tiktok?`https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}`:"");
 function carImg(c){return `<img src="${cover(c)}" alt="${c.make} ${c.model} ${c.year}" loading="lazy">`;}
 const priceText=c=>c.price?fmt(c.price):"מחיר בשיחה";
 
@@ -655,12 +666,12 @@ function filtered(){
 function card(c,i){
   const fav=favs.has(c.id);
   const rbs=[`<span class="rb fin">₪0 מקדמה</span>`, c.hand===1?`<span class="rb one">יד ראשונה</span>`:"", c.hot?`<span class="rb hot">🔥 מבוקש</span>`:""].join("");
-  const meta=[c.year,`יד ${c.hand}${c.owner?" "+c.owner:""}`,`${c.km.toLocaleString("he-IL")} ק"מ`].concat(c.test?[`טסט ${c.test}`]:[]);
+  const meta=[c.year,c.hand&&`יד ${c.hand}${c.owner?" "+c.owner:""}`,c.km?`${c.km.toLocaleString("he-IL")} ק"מ`:""].concat(c.test?[`טסט ${c.test}`]:[]).filter(Boolean);
   return `<article class="card" data-id="${c.id}" style="animation-delay:${i*50}ms">
     <div class="card-img" style="background:#1d2d44">
       <button class="heart${fav?" on":""}" data-fav="${c.id}" aria-label="מועדפים"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d1321" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
       ${carImg(c)}
-      <span class="pics">📷 ${c.photos} תמונות</span>
+      <span class="pics">📷 ${gallery(c).length} תמונות</span>
       <div class="rb-row">${rbs}</div>
     </div>
     <div class="card-body">
@@ -703,8 +714,8 @@ $("#grid").addEventListener("click",e=>{
 /* ---------- Modal ---------- */
 function openCar(id){
   const c=CARS.find(x=>x.id===id);
-  const thumbs=Array.from({length:c.photos},(_,k)=>photo(c,k+1));
-  const rows=[["שנת עלייה לכביש",c.year],["קילומטראז'",c.km.toLocaleString("he-IL")+' ק"מ'],["יד",c.hand+(c.owner?" – "+c.owner:"")],["מנוע",c.engine],["כוח סוס",c.hp||""],["תיבת הילוכים",c.gear],["דלק",c.fuel],["טסט עד",c.test],["צבע",c.color]].filter(r=>r[1]);
+  const thumbs=gallery(c);
+  const rows=[["שנת עלייה לכביש",c.year],["קילומטראז'",c.km?c.km.toLocaleString("he-IL")+' ק"מ':""],["יד",c.hand?c.hand+(c.owner?" – "+c.owner:""):""],["מנוע",c.engine],["כוח סוס",c.hp||""],["תיבת הילוכים",c.gear],["דלק",c.fuel],["טסט עד",c.test],["צבע",c.color]].filter(r=>r[1]);
   $("#modal").innerHTML=`<button class="close" onclick="closeModal()">✕</button>
     <div class="m-grid">
       <div class="gallery">
@@ -714,15 +725,16 @@ function openCar(id){
       <div class="m-info">
         <span class="kicker">${c.hand===1?"יד ראשונה · ":""}${c.year}</span>
         <h2>${c.make} ${c.model}</h2>
-        <div style="color:var(--muted)">${c.trim} · ${c.km.toLocaleString("he-IL")} ק"מ</div>
+        <div style="color:var(--muted)">${[c.trim,c.km?c.km.toLocaleString("he-IL")+' ק"מ':""].filter(Boolean).join(" · ")}</div>
         <div class="m-price">${priceText(c)}</div>
         <div class="m-monthly">מימון מלא ללא מקדמה והחלפה לכל רכב – בכפוף לאישור</div>
         <ul class="feats">${c.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
         <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
           <a class="btn btn-accent" href="${waLink("שלום, מתעניין/ת ב"+c.make+" "+c.model+" "+c.year+". אשמח לפרטים ולתאם נסיעת מבחן.")}" target="_blank" rel="noopener">וואטסאפ על הרכב</a>
           <a class="btn btn-ghost" href="tel:0535600042" dir="ltr">053-5600042</a>
-          <a class="btn btn-ghost" href="${tiktokUrl(c)}" target="_blank" rel="noopener">▶ סרטון בטיקטוק</a>
+          ${tiktokUrl(c)?`<a class="btn btn-ghost" href="${tiktokUrl(c)}" target="_blank" rel="noopener">▶ סרטון בטיקטוק</a>`:""}
         </div>
+        ${c.tiktok?`<div class="vid" id="vid"><button type="button" class="vid-btn" data-tt="${c.tiktok}">▶ צפייה בסרטון כאן</button></div>`:""}
       </div>
     </div>
     <div class="spec-table">${rows.map(r=>`<div><small>${r[0]}</small><b>${r[1]}</b></div>`).join("")}</div>
@@ -753,6 +765,7 @@ function openCar(id){
   $("#overlay").classList.add("open");document.body.style.overflow="hidden";
 }
 function closeModal(){$("#overlay").classList.remove("open");document.body.style.overflow="";}
+$("#modal").addEventListener("click",e=>{const b=e.target.closest(".vid-btn");if(!b)return;b.parentElement.innerHTML=`<iframe src="https://www.tiktok.com/embed/v2/${b.dataset.tt}" allow="encrypted-media; fullscreen; autoplay" allowfullscreen title="סרטון הרכב"></iframe>`;});
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
@@ -768,11 +781,11 @@ $("#sellForm").onsubmit=e=>{
 
 /* ---------- Offers ---------- */
 const OFFERS=[
-  {car:1, ribbon:"מחיר הזדמנות", title:"סקודה סופרב L&K 4X4 · 2016", text:"280 כ״ס · הנעה כפולה · סאנרוף · 193,000 ק״מ", showPrice:true},
-  {car:3, ribbon:"מימון מלא", title:"מימון מלא ללא מקדמה", text:"אפשרות מימון ותשלומים נוחים – בכפוף לאישור הגורם המממן.", link:"https://wa.me/972535600042?text="+encodeURIComponent("שלום, אשמח לפרטים על מימון מלא ללא מקדמה")},
-  {car:4, ribbon:"החלפה לכל רכב", title:"מביאים את הרכב – יוצאים עם אחר", text:"מכירה, קנייה והחלפה. שלחו את פרטי הרכב ונחזור עם הצעה.", link:"#sell"},
+  {find:c=>/L&K/.test(c.model), ribbon:"מחיר הזדמנות", title:"סקודה סופרב L&K 4X4 · 2016", text:"280 כ״ס · הנעה כפולה · סאנרוף · 193,000 ק״מ", showPrice:true},
+  {car:1, ribbon:"מימון מלא", title:"מימון מלא ללא מקדמה", text:"אפשרות מימון ותשלומים נוחים – בכפוף לאישור הגורם המממן.", link:"https://wa.me/972535600042?text="+encodeURIComponent("שלום, אשמח לפרטים על מימון מלא ללא מקדמה")},
+  {car:2, ribbon:"החלפה לכל רכב", title:"מביאים את הרכב – יוצאים עם אחר", text:"מכירה, קנייה והחלפה. שלחו את פרטי הרכב ונחזור עם הצעה.", link:"#sell"},
 ];
-document.getElementById("offersGrid").innerHTML=OFFERS.map(o=>{const c=CARS.find(x=>x.id===o.car);
+document.getElementById("offersGrid").innerHTML=OFFERS.map(o=>({o,c:o.find?CARS.find(o.find):CARS[o.car%CARS.length]})).filter(x=>x.c).map(({o,c})=>{
   const tag=o.link?`a href="${o.link}"${o.link.startsWith("http")?' target="_blank" rel="noopener"':""}`:`article data-id="${c.id}"`, close=o.link?"a":"article";
   return `<${tag} class="offer"><img src="${cover(c)}" alt="${o.title}" loading="lazy">
     <span class="ribbon">${o.ribbon}</span><h3>${o.title}</h3><p>${o.text}</p>
@@ -791,7 +804,7 @@ document.getElementById("reviewsGrid").innerHTML=REVIEWS.map(r=>`<div class="rev
 
 
 /* ---------- Sold carousel (רכבים שנמכרו – מהטיקטוק) ---------- */
-const SOLD=[
+let SOLD=[
   {make:"טויוטה", model:"היילקס", year:2020, img:"sold1", good:"לבן, קשוח, מרשים ומלא נוכחות", chips:["טנדר","לבן"], tiktok:"7695388943201602824"},
   {make:"מאזדה", model:"3 Spirit", year:2021, img:"sold3", good:"יד ראשונה פרטית – 63,000 ק״מ בלבד", chips:["יד ראשונה","2.0 בנזין"], tiktok:"7672813250085408020"},
   {make:"מרצדס", model:"CLS 350", year:2013, img:"sold4", good:"יוקרה, עוצמה ועיצוב ספורטיבי", chips:["טסט 4/2027","יד 3"], tiktok:"7665776028651965717"},
@@ -799,12 +812,13 @@ const SOLD=[
   {make:"טויוטה", model:"קורולה", year:2014, img:"sold2", good:"אמינות, חיסכון וראש שקט", chips:["1.6 בנזין","יד 3"], tiktok:"7676789319499140372"},
   {make:"סקודה", model:"אוקטביה 1.4 TSI", year:2018, img:"sold6", good:"רכב יפה, חסכוני וחזק", chips:["יד 2","143,000 ק״מ"], tiktok:"7657252284866268436"},
 ];
+if(DATA&&DATA.sold.length) SOLD=DATA.sold;
 (()=>{
   const track=$("#soldTrack"), dots=$("#soldDots");
   track.innerHTML=SOLD.map(c=>`<article class="scard">
-    <div class="im"><img src="images/sold/${c.img}.jpg" alt="${c.make} ${c.model} ${c.year} – נמכר" loading="lazy"><span class="stamp">נמכר ✓</span><span class="yr">${c.year}</span></div>
+    <div class="im"><img src="${c.src||(c.img?"images/sold/"+c.img+".jpg":NO_PHOTO)}" alt="${c.make} ${c.model} ${c.year} – נמכר" loading="lazy"><span class="stamp">נמכר ✓</span>${c.year?`<span class="yr">${c.year}</span>`:""}</div>
     <div class="bd2"><h3>${c.make} ${c.model}</h3><div class="good">${c.good}</div>
-    <div class="chips2">${c.chips.map(x=>`<span>${x}</span>`).join("")}<span><a href="https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}" target="_blank" rel="noopener">▶ טיקטוק</a></span></div></div>
+    <div class="chips2">${c.chips.map(x=>`<span>${x}</span>`).join("")}${c.tiktok||c.tiktokLink?`<span><a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener">▶ טיקטוק</a></span>`:""}</div></div>
   </article>`).join("");
   dots.innerHTML=SOLD.map((_,i)=>`<button aria-label="רכב ${i+1}"></button>`).join("");
   const cards=[...track.children], dotBtns=[...dots.children];
@@ -830,6 +844,9 @@ $("#filterToggle").onclick=()=>$("#searchWrap").classList.toggle("open");
 $("#heroCar").innerHTML=`<img class="hero-photo" src="${cover(CARS[0])}" alt="${CARS[0].make} ${CARS[0].model}">`;
 $("#stCars").textContent=CARS.length;
 saveFavs(); render();
+window.closeModal=closeModal;
+}
+loadSiteData().then(d=>{showMessages(d&&d.msgs);boot(d);});
 </script>
 </body>
 </html>
