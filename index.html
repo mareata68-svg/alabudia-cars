@@ -619,8 +619,8 @@ function carSVG(color, body="sedan", uid="c"){
 }
 
 /* ---------- Photos ---------- */
-const cover=c=>c.imgs?(c.imgs.find(u=>u.includes("-cover."))||c.imgs[0]||NO_PHOTO):`images/lot/car${c.id}-cover.jpg`;
-const gallery=c=>{if(!c.imgs)return Array.from({length:c.photos},(_,k)=>`images/lot/car${c.id}-${k+1}.jpg`);const g=c.imgs.filter(u=>!u.includes("-cover."));return g.length?g:[cover(c)];};
+const cover=c=>c.imgs?(c.imgs[0]||NO_PHOTO):`images/lot/car${c.id}-cover.jpg`;
+const gallery=c=>{if(!c.imgs)return Array.from({length:c.photos},(_,k)=>`images/lot/car${c.id}-${k+1}.jpg`);const g=c.imgs.filter((u,k)=>k===0||!u.includes("-cover."));const h=g.length>1&&g[0].includes("-cover.")?g.slice(1):g;return h.length?h:[cover(c)];};
 const tiktokUrl=c=>c.tiktokLink||(c.tiktok?`https://www.tiktok.com/@aadel._.reata/video/${c.tiktok}`:"");
 function carImg(c){return `<img src="${cover(c)}" alt="${c.make} ${c.model} ${c.year}" loading="lazy">`;}
 const priceText=c=>c.price?fmt(c.price):"מחיר בשיחה";

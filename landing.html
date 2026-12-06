@@ -393,7 +393,7 @@ if(DATA&&DATA.cars.length) FEATURED=DATA.cars.slice().reverse().slice(0,4);
 document.getElementById("heroCar").innerHTML=carSVG("#ff6b2c","suv","hero");
 document.getElementById("sideCar").innerHTML=carSVG("#ffffff","sedan","side");
 document.getElementById("cars").innerHTML=FEATURED.map((c,i)=>`<div class="fcar reveal">
-  <div class="img"><img src="${c.imgs?(c.imgs.find(u=>u.includes("-cover."))||c.imgs[0]||NO_PHOTO):"images/lot/car"+c.id+"-cover.jpg"}" alt="${c.make} ${c.model}" loading="lazy"></div>
+  <div class="img"><img src="${c.imgs?(c.imgs[0]||NO_PHOTO):"images/lot/car"+c.id+"-cover.jpg"}" alt="${c.make} ${c.model}" loading="lazy"></div>
   <h3>${c.make} ${c.model}</h3><div class="meta">${[c.year,c.km?c.km.toLocaleString("he-IL")+' ק"מ':"",c.hand?"יד "+c.hand:""].filter(Boolean).join(" · ")}${c.tiktok||c.tiktokLink?` · <a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener" style="background:none;padding:0;text-decoration:underline">סרטון ▶</a>`:""}</div>
   <div class="row"><div class="pr">${c.price?fmt(c.price):"מחיר בשיחה"}<small>${c.price?"מחיר מבוקש":"התקשרו לפרטים"}</small></div>
   <a href="https://wa.me/972535600042?text=${encodeURIComponent("מתעניין/ת ב"+c.make+" "+c.model+" "+c.year)}" target="_blank" rel="noopener">מעוניין/ת ←</a></div></div>`).join("");

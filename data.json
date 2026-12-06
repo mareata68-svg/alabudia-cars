@@ -1,0 +1,227 @@
+{
+ "cars": [
+  {
+   "id": 1,
+   "make": "סקודה",
+   "model": "סופרב L&K 4X4",
+   "trim": "2.0 טורבו · 280 כ״ס",
+   "year": 2016,
+   "km": 193000,
+   "price": 69999,
+   "hand": 3,
+   "owner": "",
+   "gear": "אוטומטי",
+   "fuel": "בנזין",
+   "engine": "2.0 טורבו",
+   "hp": 280,
+   "test": "",
+   "color": "אפור",
+   "hot": true,
+   "tags": [
+    "מנהלים",
+    "4X4"
+   ],
+   "feats": [
+    "הנעה כפולה 4X4",
+    "280 כוחות סוס",
+    "רמת גימור L&K המפוארת",
+    "סאנרוף"
+   ],
+   "imgs": [
+    "images/lot/car1-cover.jpg",
+    "images/lot/car1-1.jpg",
+    "images/lot/car1-2.jpg",
+    "images/lot/car1-3.jpg",
+    "images/lot/car1-4.jpg"
+   ],
+   "tiktok": "7709229969649454357"
+  },
+  {
+   "id": 2,
+   "make": "סקודה",
+   "model": "סופרב",
+   "trim": "1.8 טורבו",
+   "year": 2017,
+   "km": 160000,
+   "price": 0,
+   "hand": 2,
+   "owner": "",
+   "gear": "",
+   "fuel": "בנזין",
+   "engine": "1.8 טורבו",
+   "hp": 0,
+   "test": "08/2027",
+   "color": "לבן",
+   "hot": false,
+   "tags": [
+    "מנהלים"
+   ],
+   "feats": [
+    "טסט עד 08/2027",
+    "טיפול חדש",
+    "צמיגים חדשים",
+    "התחייבות בבדיקה – מנוע גיר ושלדה",
+    "רכב שמור ומטופל"
+   ],
+   "imgs": [
+    "images/lot/car2-cover.jpg",
+    "images/lot/car2-1.jpg",
+    "images/lot/car2-2.jpg",
+    "images/lot/car2-3.jpg",
+    "images/lot/car2-4.jpg",
+    "images/lot/car2-5.jpg"
+   ],
+   "tiktok": "7708345016539811092"
+  },
+  {
+   "id": 3,
+   "make": "אינפיניטי",
+   "model": "Q50 Premium",
+   "trim": "",
+   "year": 2016,
+   "km": 180000,
+   "price": 0,
+   "hand": 1,
+   "owner": "פרטית",
+   "gear": "אוטומטי",
+   "fuel": "",
+   "engine": "",
+   "hp": 0,
+   "test": "01/2027",
+   "color": "אפור",
+   "hot": false,
+   "tags": [
+    "יוקרה",
+    "יד ראשונה"
+   ],
+   "feats": [
+    "יד ראשונה – פרטית",
+    "טסט עד 1/2027",
+    "גרסת Premium",
+    "רכב יוקרה עם נוכחות"
+   ],
+   "imgs": [
+    "images/lot/car3-cover.jpg",
+    "images/lot/car3-1.jpg",
+    "images/lot/car3-2.jpg",
+    "images/lot/car3-3.jpg",
+    "images/lot/car3-4.jpg"
+   ],
+   "tiktok": "7706625100501552436"
+  },
+  {
+   "id": 4,
+   "make": "סקודה",
+   "model": "אוקטביה",
+   "trim": "1.4 TSI · צורה חדשה",
+   "year": 2018,
+   "km": 138000,
+   "price": 0,
+   "hand": 2,
+   "owner": "פרטית",
+   "gear": "",
+   "fuel": "בנזין",
+   "engine": "1.4 TSI טורבו",
+   "hp": 0,
+   "test": "12/2027",
+   "color": "",
+   "hot": false,
+   "tags": [
+    "משפחתי",
+    "פול אופציה"
+   ],
+   "feats": [
+    "פול אופציה",
+    "פנים מפואר ברמת גימור גבוהה",
+    "ריפודי עור",
+    "מזגן מפוצל",
+    "מערכת מולטימדיה",
+    "חיישני חניה",
+    "טסט עד 12/2027"
+   ],
+   "imgs": [
+    "images/lot/car4-cover.jpg",
+    "images/lot/car4-1.jpg",
+    "images/lot/car4-2.jpg",
+    "images/lot/car4-3.jpg",
+    "images/lot/car4-4.jpg"
+   ],
+   "tiktok": "7700573481674476820"
+  }
+ ],
+ "sold": [
+  {
+   "make": "טויוטה",
+   "model": "היילקס",
+   "year": 2020,
+   "src": "images/sold/sold1.jpg",
+   "good": "לבן, קשוח, מרשים ומלא נוכחות",
+   "chips": [
+    "טנדר",
+    "לבן"
+   ],
+   "tiktok": "7695388943201602824"
+  },
+  {
+   "make": "מאזדה",
+   "model": "3 Spirit",
+   "year": 2021,
+   "src": "images/sold/sold3.jpg",
+   "good": "יד ראשונה פרטית – 63,000 ק״מ בלבד",
+   "chips": [
+    "יד ראשונה",
+    "2.0 בנזין"
+   ],
+   "tiktok": "7672813250085408020"
+  },
+  {
+   "make": "מרצדס",
+   "model": "CLS 350",
+   "year": 2013,
+   "src": "images/sold/sold4.jpg",
+   "good": "יוקרה, עוצמה ועיצוב ספורטיבי",
+   "chips": [
+    "טסט 4/2027",
+    "יד 3"
+   ],
+   "tiktok": "7665776028651965717"
+  },
+  {
+   "make": "סקודה",
+   "model": "סופרב Sportline 4X4",
+   "year": 2018,
+   "src": "images/sold/sold5.jpg",
+   "good": "280 כ״ס והנעה כפולה – נהיגה ברמה אחרת",
+   "chips": [
+    "יד ראשונה",
+    "163,000 ק״מ"
+   ],
+   "tiktok": "7655278495156800789"
+  },
+  {
+   "make": "טויוטה",
+   "model": "קורולה",
+   "year": 2014,
+   "src": "images/sold/sold2.jpg",
+   "good": "אמינות, חיסכון וראש שקט",
+   "chips": [
+    "1.6 בנזין",
+    "יד 3"
+   ],
+   "tiktok": "7676789319499140372"
+  },
+  {
+   "make": "סקודה",
+   "model": "אוקטביה 1.4 TSI",
+   "year": 2018,
+   "src": "images/sold/sold6.jpg",
+   "good": "רכב יפה, חסכוני וחזק",
+   "chips": [
+    "יד 2",
+    "143,000 ק״מ"
+   ],
+   "tiktok": "7657252284866268436"
+  }
+ ],
+ "msgs": []
+}

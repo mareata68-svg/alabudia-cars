@@ -82,7 +82,21 @@ function tiktokInfo(s) {
 }
 
 /* מחזיר {cars, sold, msgs} מהטבלה, או null אם אין טבלה / אין חיבור */
+/* data.json – נשמר מדף הניהול (admin.html) */
+function normalizeData(d) {
+  const L = x => Array.isArray(x) ? x : splitList(x);
+  const cars = (d.cars || []).filter(c => !c.hidden).map((c, i) => ({ trim: "", owner: "", gear: "", fuel: "", engine: "", color: "", test: "", ...c,
+    id: i + 1, year: +c.year || "", km: +c.km || 0, price: +c.price || 0, hand: +c.hand || 0, hp: +c.hp || 0, hot: !!c.hot,
+    tags: L(c.tags), feats: L(c.feats), imgs: (c.imgs || []).map(imgUrl), ...tiktokFields(c.tiktok) }));
+  const sold = (d.sold || []).map(c => ({ ...c, chips: L(c.chips), src: c.src ? imgUrl(c.src) : "", ...tiktokFields(c.tiktok) }));
+  return { cars, sold, msgs: (d.msgs || []).filter(Boolean) };
+}
+function tiktokFields(t) { const x = tiktokInfo(String(t || "")); return { tiktok: x.id, tiktokLink: x.link }; }
 async function loadSiteData() {
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) return normalizeData(await r.json());
+  } catch (e) {}
   if (!SITE_SHEET) return null;
   const id = (SITE_SHEET.match(/\/d\/([\w-]{20,})/) || [])[1];
   const url = id ? `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&t=${Date.now()}` : SITE_SHEET;
