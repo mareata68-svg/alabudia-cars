@@ -178,11 +178,13 @@ function busy(t){$("#busy").classList.toggle("on",!!t);if(t)$("#busyTxt").textCo
 function api(path,opt={}){return fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path?"/"+path:""}`,{...opt,cache:"no-store",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});}
 function b64Text(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s);}
 function textB64(b64){const bin=atob(b64.replace(/\s/g,""));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
-async function getFile(path){const r=await api(`contents/${path}?ref=${BRANCH}&t=${Date.now()}`);if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json();}
-async function putFile(path,b64,message){
+async function getFile(path){const r=await api(`contents/${path}?ref=${BRANCH}&t=${Date.now()}`);if(r.status===404)return null;if(!r.ok){const e=new Error("load failed");e.status=r.status;throw e;}return r.json();}
+async function putFile(path,b64,message,tries=3){
   const cur=await getFile(path).catch(()=>null);
   const r=await api(`contents/${path}`,{method:"PUT",body:JSON.stringify({message,content:b64,branch:BRANCH,...(cur?{sha:cur.sha}:{})})});
-  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status+" "+(j.message||""));}
+  if(r.ok) return;
+  if((r.status===409||r.status===422)&&tries>1){await new Promise(z=>setTimeout(z,1200));return putFile(path,b64,message,tries-1);}
+  const j=await r.json().catch(()=>({}));const e=new Error(j.message||"save failed");e.status=r.status;throw e;
 }
 async function loadData(){
   if(MOCK){let d=null;try{d=JSON.parse(localStorage.getItem("alb_mock")||"null");}catch(e){}data=d||await fetch("data.json?t="+Date.now()).then(r=>r.json());return;}
@@ -207,10 +209,16 @@ async function uploadPhoto(dataUrl,n){
   await putFile(path,dataUrl.split(",")[1],"Add car photo");
   return path;
 }
+let working=false;
 async function withSave(label,fn,done){
+  if(working) return; working=true;
   busy(label);
   try{await fn();busy("");toast(done||"נשמר ✓ האתר יתעדכן תוך כדקה");render();}
-  catch(e){busy("");console.error(e);toast(/401|403/.test(e.message)?"המפתח לא תקין – צריך להתחבר מחדש":"השמירה נכשלה – בדוק אינטרנט ונסה שוב",true);if(/401|403/.test(e.message))logout(true);}
+  catch(e){busy("");console.error(e);
+    if(e.status===401){toast("המפתח לא תקין – צריך להתחבר מחדש",true);logout(true);}
+    else if(e.status===403||e.status===404){toast("אין הרשאת שמירה למפתח הזה",true);}
+    else toast("השמירה נכשלה – בדוק אינטרנט ונסה שוב",true);}
+  finally{working=false;}
 }
 
 /* ---------- תצוגה ---------- */
@@ -238,6 +246,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
 
 /* ---------- פעולות ברשימות ---------- */
 document.addEventListener("click",e=>{
+  if(working) return;
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.edit!==undefined) openForm(+d.edit);
   else if(d.del!==undefined){const c=data.cars[+d.del];if(confirm(`למחוק את ${c.make} ${c.model} מהאתר?`))withSave("מוחק...",async()=>{data.cars.splice(+d.del,1);await saveData("Remove car");},"נמחק ✓");}
@@ -246,7 +255,7 @@ document.addEventListener("click",e=>{
     withSave("מעביר לנמכרו...",async()=>{data.sold.unshift({make:c.make,model:c.model,year:c.year,src:(c.imgs||[])[0]||"",good:good.trim(),
       chips:[c.hand?(+c.hand===1?"יד ראשונה":"יד "+c.hand):"",c.km?(+c.km).toLocaleString("he-IL")+" ק״מ":""].filter(Boolean),tiktok:c.tiktok||"",car:c});
       data.cars.splice(i,1);await saveData("Mark car as sold");},"סומן כנמכר ✓");}
-  else if(d.back!==undefined){const i=+d.back,s=data.sold[i];
+  else if(d.back!==undefined){const i=+d.back,s=data.sold[i];if(!confirm(`להחזיר את ${s.make} ${s.model} למכירה?`))return;
     withSave("מחזיר למכירה...",async()=>{data.cars.push(s.car||{make:s.make,model:s.model,year:s.year,imgs:s.src?[s.src]:[],tiktok:s.tiktok||"",feats:[],tags:[]});data.sold.splice(i,1);await saveData("Car back on sale");},"הוחזר למכירה ✓");}
   else if(d.sdel!==undefined){if(confirm("למחוק את הרכב מ\"נמכרו לאחרונה\"?"))withSave("מוחק...",async()=>{data.sold.splice(+d.sdel,1);await saveData("Remove sold car");},"נמחק ✓");}
   else if(d.mdel!==undefined){withSave("מוחק הודעה...",async()=>{data.msgs.splice(+d.mdel,1);await saveData("Remove announcement");},"ההודעה הוסרה ✓");}
@@ -313,7 +322,7 @@ async function show(){
   const on=!!token;$("#setup").hidden=on;$("#app").hidden=!on;$("#fab").hidden=!on;
   if(!on)return;
   busy("טוען...");
-  try{await loadData();busy("");render();}catch(e){busy("");toast(/401|403/.test(e.message)?"המפתח לא תקין – התחבר מחדש":"אין חיבור – נסה שוב",true);if(/401|403/.test(e.message))logout(true);}
+  try{await loadData();busy("");render();}catch(e){busy("");if(e.status===401){toast("המפתח לא תקין – התחבר מחדש",true);logout(true);}else toast("אין חיבור – נסה שוב",true);}
 }
 $("#fab").onclick=()=>openForm(-1);
 show();
