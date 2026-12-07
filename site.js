@@ -89,7 +89,7 @@ function normalizeData(d) {
     id: i + 1, year: +c.year || "", km: +c.km || 0, price: +c.price || 0, hand: +c.hand || 0, hp: +c.hp || 0, hot: !!c.hot,
     tags: L(c.tags), feats: L(c.feats), imgs: (c.imgs || []).map(imgUrl), ...tiktokFields(c.tiktok) }));
   const sold = (d.sold || []).map(c => ({ ...c, chips: L(c.chips), src: c.src ? imgUrl(c.src) : "", ...tiktokFields(c.tiktok) }));
-  return { cars, sold, msgs: (d.msgs || []).filter(Boolean) };
+  return { cars, sold, msgs: (d.msgs || []).filter(Boolean), reviews: (d.reviews || []).filter(r => r && r.text && r.name) };
 }
 function tiktokFields(t) { const x = tiktokInfo(String(t || "")); return { tiktok: x.id, tiktokLink: x.link }; }
 async function loadSiteData() {
