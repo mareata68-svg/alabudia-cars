@@ -31,7 +31,7 @@ body{background-color:#070A10;color:#F8FAFC;font-family:'Heebo',sans-serif;overf
 .glass-badge-dark{background:rgba(10,15,26,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
 .brand-wordmark{background:linear-gradient(180deg,#FFFFFF 15%,#FFE4D1 65%,#FF8A33 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* לוגו תלת-ממדי גדול מאחורי הרכב */
-.hero-brand{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:0;pointer-events:none;user-select:none;white-space:nowrap;line-height:1;font-weight:900;font-size:clamp(68px,9vw,132px);letter-spacing:-3px;background:linear-gradient(180deg,#FFFFFF 10%,#FFE4D1 45%,#FF8A33 80%,#C94E00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #C94E00) drop-shadow(0 2px 0 #9a3412) drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(255,107,0,.3))}
+.hero-wrap{position:relative}.hero-brand-box{position:relative;z-index:0;text-align:center;margin-bottom:-.18em;font-size:var(--bf);line-height:1}.hero-brand{display:inline-block;padding:.08em .12em .16em;white-space:nowrap;line-height:1.05;font-weight:900;font-size:1em;letter-spacing:-1px;background:linear-gradient(180deg,#FFFFFF 8%,#FFE4D1 40%,#FFB347 65%,#FF6B00 85%,#C94E00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #C94E00) drop-shadow(0 2px 0 #9a3412) drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 2px 0 #5c210d) drop-shadow(0 14px 18px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(255,107,0,.35))}.hero-tag{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.25em;color:#cbd5e1;margin:-.2em 0 calc(.18em + 14px)}.hero-tag span{height:1px;width:38px;background:linear-gradient(90deg,transparent,#FF6B00)}.hero-tag span:last-child{background:linear-gradient(90deg,#FF6B00,transparent)}
 input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#1A2438;border:1px solid rgba(255,255,255,.08)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;height:22px;width:22px;border-radius:50%;background:linear-gradient(135deg,#FF9238,#FF6B00);border:3px solid #fff;margin-top:-8px;box-shadow:0 0 16px rgba(255,107,0,.85);transition:transform .15s}
@@ -142,8 +142,8 @@ input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;bac
         </div>
       </div>
 
-      <div class="lg:col-span-6 relative pt-[clamp(42px,5.6vw,80px)]">
-        <div class="hero-brand" aria-hidden="true">אלעבודיה</div>
+      <div class="lg:col-span-6 relative hero-wrap">
+        <div class="hero-brand-box" aria-hidden="true" style="--bf:clamp(64px,9vw,128px)"><div class="hero-brand">אלעבודיה</div><div class="hero-tag"><span></span>עסקי רכב · מאז 2016<span></span></div></div>
         <div class="relative z-10 rounded-[2.1rem] p-2.5 sm:p-3.5 glass-panel border border-white/15 shadow-2xl">
           <div class="relative rounded-[1.6rem] overflow-hidden aspect-[4/3] sm:aspect-[16/11] bg-slate-900 group cursor-pointer" id="heroCard">
             <img id="heroImg" src="" alt="" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
