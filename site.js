@@ -149,3 +149,19 @@ const NO_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="ht
 
 /* אפליקציה בטלפון (הוספה למסך הבית) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* מצב בעלים: אם בטלפון הזה מחוברים לדף הניהול – מציגים פס בעלים וכפתורי עריכה. לקוחות לא רואים */
+const IS_OWNER = (() => { try { return !!localStorage.getItem("alb_token"); } catch (e) { return false; } })();
+function ownerBar() {
+  if (!IS_OWNER) return;
+  const st = document.createElement("style");
+  st.textContent = `.own-bar{position:sticky;top:0;z-index:80;background:#0d1321;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.own-bar span{flex:1;min-width:140px}.own-bar a{background:#ff6b2c;color:#fff;padding:7px 12px;border-radius:9px;text-decoration:none;font-weight:800;white-space:nowrap}
+.own-bar a.g{background:rgba(255,255,255,.14)}
+.own-edit{display:block;text-align:center;margin-top:8px;padding:9px;border-radius:10px;border:2px dashed #ff6b2c;color:#ff6b2c;font-weight:800;text-decoration:none;background:#fff7f2}`;
+  document.head.appendChild(st);
+  const b = document.createElement("div"); b.className = "own-bar";
+  b.innerHTML = `<span>👤 מחובר כבעל האתר</span><a href="admin.html#new">+ הוספת רכב</a><a class="g" href="admin.html">ניהול</a>`;
+  document.body.prepend(b);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ownerBar); else ownerBar();

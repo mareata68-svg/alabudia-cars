@@ -161,7 +161,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="busy" id="busy"><div><div class="spin"></div><div id="busyTxt">שומר...</div></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="site.js"></script>
+<script src="site.js?v=4"></script>
 <script>
 const OWNER="mareata68-svg", REPO="alabudia-cars", BRANCH="main";
 /* מצב בדיקה במחשב המקומי: לא נוגע ב-GitHub, שומר בדפדפן בלבד */
@@ -322,9 +322,16 @@ async function show(){
   const on=!!token;$("#setup").hidden=on;$("#app").hidden=!on;$("#fab").hidden=!on;
   if(!on)return;
   busy("טוען...");
-  try{await loadData();busy("");render();}catch(e){busy("");if(e.status===401){toast("המפתח לא תקין – התחבר מחדש",true);logout(true);}else toast("אין חיבור – נסה שוב",true);}
+  try{await loadData();busy("");render();openFromHash();}catch(e){busy("");if(e.status===401){toast("המפתח לא תקין – התחבר מחדש",true);logout(true);}else toast("אין חיבור – נסה שוב",true);}
 }
 $("#fab").onclick=()=>openForm(-1);
+/* פתיחה ישירה מכפתור "עריכה" באתר */
+function openFromHash(){
+  const h=location.hash; if(!h) return;
+  history.replaceState(null,"",location.pathname);
+  if(h==="#new") return openForm(-1);
+  const m=h.match(/^#edit=(\d+)$/); if(m&&data.cars[+m[1]]) openForm(+m[1]);
+}
 show();
 </script>
 </body>

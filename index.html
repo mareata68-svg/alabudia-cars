@@ -561,7 +561,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <a class="m-cars" href="#cars">🚗 רכבים</a>
 </nav>
 
-<script src="site.js"></script>
+<script src="site.js?v=4"></script>
 <script>
 function boot(DATA){
 /* ---------- Data ---------- */
@@ -687,6 +687,7 @@ function card(c,i){
         <button class="b-fill" type="button">לפרטים ולתמונות ←</button>
       </div>
       <div class="fine">*מימון בכפוף לאישור הגוף המממן</div>
+      ${(typeof IS_OWNER!=="undefined"&&IS_OWNER)?`<a class="own-edit" href="admin.html#edit=${c.id-1}">✏️ עריכה / נמכר / מחיקה</a>`:""}
     </div>
   </article>`;
 }
