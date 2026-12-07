@@ -43,7 +43,7 @@
    "trim": "1.8 טורבו",
    "year": 2017,
    "km": 160000,
-   "price": 0,
+   "price": 49000,
    "hand": 2,
    "owner": "",
    "gear": "",
@@ -52,7 +52,7 @@
    "hp": 0,
    "test": "08/2027",
    "color": "לבן",
-   "hot": false,
+   "hot": true,
    "tags": [
     "מנהלים"
    ],
@@ -71,7 +71,7 @@
     "images/lot/car2-4.jpg",
     "images/lot/car2-5.jpg"
    ],
-   "tiktok": "7708345016539811092"
+   "tiktok": "https://www.tiktok.com/@aadel._.reata/video/7708345016539811092"
   },
   {
    "id": 3,
