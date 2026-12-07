@@ -26,6 +26,20 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdro
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.5px}
 .logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
 .logo small{font-weight:400;font-size:12px;opacity:.6;display:block;margin-top:-6px;letter-spacing:0}
+/* 3D wordmark */
+.logo{font-size:27px;letter-spacing:-.3px}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffb066 0%,var(--accent) 48%,#d9480f 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 3px 0 #b8400d,0 9px 16px -4px rgba(217,72,15,.55);transform:rotate(-6deg);transition:transform .3s}
+.logo:hover .logo-mark{transform:rotate(0) scale(1.05)}
+.logo-word{display:block;line-height:1.05;background:linear-gradient(180deg,#ffc06a 0%,#ff8a3d 45%,#e8551a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #c2410c) drop-shadow(0 1px 0 #9a3412) drop-shadow(0 1px 0 #7c2d12) drop-shadow(0 4px 5px rgba(13,19,33,.3))}
+.logo small{color:var(--ink);opacity:.7;font-weight:700;letter-spacing:2px;font-size:11px;margin-top:1px}
+footer .logo small{color:#fff}
+/* big 3D brand behind the hero car */
+.hero-car{padding-top:clamp(56px,8vw,104px)}
+.hero-car #heroCar{position:relative;z-index:2}
+.hero-brand{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;user-select:none;text-align:center;white-space:nowrap;line-height:1}
+.hero-brand b{display:block;font-weight:900;font-size:clamp(72px,9.5vw,140px);letter-spacing:-3px;background:linear-gradient(180deg,#ffe0a8 0%,#ffb347 30%,#ff6b2c 62%,#d9480f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #c2410c) drop-shadow(0 2px 0 #9a3412) drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 2px 0 #5c210d) drop-shadow(0 18px 22px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(255,107,44,.35));animation:brandIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes brandIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.hero-car .tag{z-index:3}
 .nav-links{display:flex;gap:28px;font-weight:500;font-size:15px}
 .nav-links a{opacity:.85;transition:.2s;padding:23px 0;border-bottom:3px solid transparent;font-weight:600}
 .nav-links a:hover{opacity:1;color:var(--accent);border-bottom-color:var(--accent)}
@@ -36,7 +50,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdro
 .fav-btn{position:relative;background:#fff;border:2px solid var(--ink);color:var(--ink);width:42px;height:42px;border-radius:12px;cursor:pointer;display:grid;place-items:center}
 .fav-btn .badge{position:absolute;top:-7px;left:-7px;color:#fff;background:var(--accent);font-size:11px;font-weight:700;border-radius:99px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
 .btn{border:0;cursor:pointer;border-radius:12px;padding:11px 22px;font-weight:700;transition:transform .15s,box-shadow .2s,background .2s;display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
-@media (max-width:420px){.nav-cta .btn{padding:10px 12px;font-size:14px}.logo{font-size:20px}}
+@media (max-width:420px){.nav-cta .btn{padding:10px 12px;font-size:14px}.logo{font-size:22px}.logo-mark{width:36px;height:36px}}
 .btn:active{transform:scale(.97)}
 .btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px var(--accent)}
 .btn-accent:hover{background:#ff5a12}
@@ -60,7 +74,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdro
 .hero-car svg{width:100%;height:auto;filter:drop-shadow(0 40px 40px rgba(0,0,0,.45))}
 .hero-car .tag{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;animation:float 4s ease-in-out infinite}
 .hero-car .tag b{display:block;font-size:16px}
-.tag.t1{top:4%;right:6%}
+.tag.t1{top:calc(clamp(56px,8vw,104px) + 4%);right:6%}
 .tag.t2{bottom:10%;left:2%;animation-delay:-2s}
 @keyframes float{50%{transform:translateY(-8px)}}
 
@@ -387,7 +401,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="wrap nav">
     <a href="#" class="logo">
       <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg></span>
-      <span>אלעבודיה<small>עסקי רכב</small></span>
+      <span><span class="logo-word">אלעבודיה</span><small>עסקי רכב</small></span>
     </a>
     <nav class="nav-links">
       <a href="#cars">רכבים למכירה</a>
@@ -424,6 +438,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </div>
     <div class="hero-car">
+      <div class="hero-brand" aria-hidden="true"><b>אלעבודיה</b></div>
       <div id="heroCar"></div>
       <div class="tag t1"><small>מימון מלא</small><b>ללא מקדמה ✓</b></div>
       <div class="tag t2"><small>מכירה · קנייה</small><b>החלפה לכל רכב</b></div>
@@ -541,7 +556,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#" class="logo" style="color:#fff;margin-bottom:12px"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg></span>אלעבודיה עסקי רכב</a>
+        <a href="#" class="logo" style="color:#fff;margin-bottom:12px"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg></span><span><span class="logo-word">אלעבודיה</span><small>עסקי רכב</small></span></a>
         <p style="font-size:14px;max-width:300px">מכירה, קנייה והחלפה של רכבים יד שנייה. מימון מלא ללא מקדמה ובדיקה מלאה לפני קנייה.</p>
       </div>
       <div><h5>רכבים</h5><ul><li><a href="#cars">כל המלאי</a></li><li><a href="#cars" data-chip="מנהלים">רכבי מנהלים</a></li><li><a href="#cars" data-chip="יד ראשונה">יד ראשונה</a></li></ul></div>
