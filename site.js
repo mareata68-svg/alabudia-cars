@@ -153,7 +153,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 /* מצב בעלים: אם בטלפון הזה מחוברים לדף הניהול – מציגים פס בעלים וכפתורי עריכה. לקוחות לא רואים */
 const IS_OWNER = (() => { try { return !!localStorage.getItem("alb_token"); } catch (e) { return false; } })();
 function ownerBar() {
-  if (!IS_OWNER) return;
+  if (!IS_OWNER) {
+    /* קישור קטן בתחתית – כדי שבעל האתר יוכל להתחבר גם מתוך האפליקציה במסך הבית */
+    const f = document.querySelector("footer");
+    if (f) { const l = document.createElement("div"); l.style.cssText = "text-align:center;margin-top:14px;font-size:13px;opacity:.55";
+      l.innerHTML = '<a href="admin.html" style="color:inherit;text-decoration:underline">🔑 כניסה לניהול</a>'; f.appendChild(l); }
+    return;
+  }
   const st = document.createElement("style");
   st.textContent = `.own-bar{position:sticky;top:0;z-index:80;background:#0d1321;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:14px;font-weight:700;flex-wrap:wrap}
 .own-bar span{flex:1;min-width:140px}.own-bar a{background:#ff6b2c;color:#fff;padding:7px 12px;border-radius:9px;text-decoration:none;font-weight:800;white-space:nowrap}
