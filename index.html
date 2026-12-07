@@ -23,6 +23,7 @@ tailwind.config = { theme: { extend: {
 } } };
 </script>
 <style>
+section[id]{scroll-margin-top:130px}
 body{background-color:#070A10;color:#F8FAFC;font-family:'Heebo',sans-serif;overflow-x:hidden}
 .bg-grid-pattern{background-image:radial-gradient(circle at 75% 8%,rgba(255,107,0,.14) 0%,rgba(7,10,16,0) 52%),radial-gradient(circle at 20% 25%,rgba(30,58,138,.12) 0%,rgba(7,10,16,0) 50%),linear-gradient(to right,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.022) 1px,transparent 1px);background-size:100% 100%,100% 100%,40px 40px,40px 40px}
 .glass-header{background:rgba(7,10,16,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -83,11 +84,12 @@ input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;bac
       </div>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-300">
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-300">
+      <a href="#about" class="text-brand-orange hover:text-brand-orangeLight transition-colors py-2">אודותינו</a>
       <a href="#inventory" class="hover:text-brand-orange transition-colors py-2">מלאי רכבים</a>
       <a href="#calculator" class="hover:text-brand-orange transition-colors py-2">מחשבון מימון</a>
       <a href="#videos" class="hover:text-brand-orange transition-colors py-2">סרטונים מהמגרש</a>
-      <a href="#about" class="hover:text-brand-orange transition-colors py-2">עלינו</a>
+      <a href="#reviews" class="hover:text-brand-orange transition-colors py-2">ממליצים</a>
       <a href="landing.html" class="hover:text-brand-orange transition-colors py-2">הצעה מותאמת</a>
       <a href="#sold" class="hover:text-brand-orange transition-colors py-2">נמכרו לאחרונה</a>
     </nav>
@@ -103,6 +105,7 @@ input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;bac
       </a>
     </div>
   </div>
+  <nav class="lg:hidden flex gap-2 overflow-x-auto px-4 pb-3 text-[13px] font-bold sold-track" aria-label="תפריט"><a href="#about" class="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-orange to-brand-orangeLight text-white">⭐ אודותינו</a><a href="#inventory" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">🚗 רכבים למכירה</a><a href="#videos" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">▶ סרטונים</a><a href="#reviews" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">💬 ממליצים</a><a href="#calculator" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">מחשבון מימון</a><a href="#sold" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">✓ נמכרו</a><a href="landing.html" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-white/10 text-slate-200 hover:text-brand-orange">הצעה מותאמת</a></nav>
 </header>
 
 <!-- ===== פתיח ===== -->
@@ -281,7 +284,7 @@ input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;bac
       <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
         <div class="lg:col-span-7 space-y-5">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-extrabold"><i class="fa-solid fa-crown"></i> מאז 2016</span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-extrabold"><i class="fa-solid fa-crown"></i> אודותינו · מאז 2016</span>
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">עסק שבנוי על אמון,<br><span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-orange via-amber-400 to-brand-orangeLight">לא רק של רכבים.</span></h2>
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-body">אלעבודיה עסקי רכב הוקמה בשנת 2016, ומאז אנחנו עוסקים, בין היתר, במכירה, קנייה והחלפה של רכבי יד שנייה. במשך השנים בנינו שם שעומד על דבר אחד פשוט: <strong class="text-white">לדבר אמת ולעמוד במילה.</strong></p>
           <p class="text-slate-400 leading-relaxed font-body">כל רכב שנכנס למגרש נבחר בעין מקצועית, ואנחנו מציגים אותו כמו שהוא – עם הקילומטראז׳, היד והטסט האמיתיים, ועם סרטון אמיתי מהמגרש. אצלנו לא מוכרים לכם רכב – עוזרים לכם לבחור את הרכב הנכון, בתנאים שמתאימים לכם, ומלווים אתכם עד שהמפתחות אצלכם.</p>

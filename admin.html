@@ -23,8 +23,8 @@ a{color:inherit}
 .top b{font-size:19px;font-weight:900}.top small{display:block;font-size:12px;opacity:.6;font-weight:400}
 .top a{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
 .wrap{max-width:640px;margin:auto;padding:16px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;position:sticky;top:64px;z-index:10}
-.tabs button{border:0;background:none;padding:11px 4px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;position:sticky;top:64px;z-index:10}
+.tabs button{border:0;background:none;padding:11px 2px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
 .tabs button.on{background:var(--ink);color:#fff}
 .item{display:grid;grid-template-columns:92px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
 .item img{width:92px;height:72px;object-fit:cover;border-radius:10px;background:#1d2d44}
@@ -103,6 +103,7 @@ textarea{min-height:110px;resize:vertical}
     <button data-tab="cars" class="on">למכירה <span id="nCars"></span></button>
     <button data-tab="sold">נמכרו <span id="nSold"></span></button>
     <button data-tab="msgs">הודעות <span id="nMsgs"></span></button>
+    <button data-tab="revs">המלצות <span id="nRevs"></span></button>
   </nav>
   <section id="pCars"></section>
   <section id="pSold" hidden></section>
@@ -113,6 +114,21 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn orange" id="addMsg">פרסום ההודעה</button>
     </div>
     <div id="msgList"></div>
+  </section>
+  <section id="pRevs" hidden>
+    <div class="card" style="margin-bottom:12px">
+      <h3 id="revTitle" style="margin:0 0 4px">המלצה חדשה</h3>
+      <div class="sub" style="color:#6b7385;font-size:13px">תעלה רק המלצה שהלקוח אישר.</div>
+      <label for="revName">שם הלקוח</label>
+      <input id="revName" placeholder="למשל: פאדי אבן ברי">
+      <label for="revCar">איזה רכב קנה (לא חובה)</label>
+      <input id="revCar" placeholder="למשל: סקודה סופרב 2017">
+      <label for="revText">ההמלצה</label>
+      <textarea id="revText" style="min-height:110px" placeholder="מה הלקוח אמר על השירות…"></textarea>
+      <button class="btn orange" id="addRev">פרסום ההמלצה</button>
+      <button class="btn" id="cancelRev" style="margin-top:8px;display:none">ביטול עריכה</button>
+    </div>
+    <div id="revList"></div>
   </section>
   <p class="foot">האתר מתעדכן כדקה אחרי כל שמירה · <button id="logout">ניתוק המפתח מהטלפון</button></p>
 </main>
@@ -192,7 +208,7 @@ async function loadData(){
   if(MOCK){let d=null;try{d=JSON.parse(localStorage.getItem("alb_mock")||"null");}catch(e){}data=d||await fetch("data.json?t="+Date.now()).then(r=>r.json());return;}
   const f=await getFile("data.json");
   data=f?JSON.parse(textB64(f.content)):{cars:[],sold:[],msgs:[]};
-  data.cars=data.cars||[];data.sold=data.sold||[];data.msgs=data.msgs||[];
+  data.cars=data.cars||[];data.sold=data.sold||[];data.msgs=data.msgs||[];data.reviews=data.reviews||[];
 }
 async function saveData(msg){
   if(MOCK){localStorage.setItem("alb_mock",JSON.stringify(data));return;}
@@ -226,7 +242,7 @@ async function withSave(label,fn,done){
 /* ---------- תצוגה ---------- */
 const imgSrc=u=>u?imgUrl(u):NO_PHOTO;
 function render(){
-  $("#nCars").textContent=`(${data.cars.length})`;$("#nSold").textContent=`(${data.sold.length})`;$("#nMsgs").textContent=`(${data.msgs.length})`;
+  $("#nCars").textContent=`(${data.cars.length})`;$("#nSold").textContent=`(${data.sold.length})`;$("#nMsgs").textContent=`(${data.msgs.length})`;$("#nRevs").textContent=`(${(data.reviews||[]).length})`;
   const cars=data.cars.map((c,i)=>({c,i})).reverse();
   $("#pCars").innerHTML=cars.length?cars.map(({c,i})=>`<div class="item"><img src="${esc(imgSrc((c.imgs||[])[0]))}" alt="">
     <div><h3>${esc(c.make)} ${esc(c.model)}</h3><div class="sub">${[c.year,c.km?(+c.km).toLocaleString("he-IL")+' ק"מ':"",c.hand?"יד "+c.hand:""].filter(Boolean).join(" · ")}</div>
@@ -239,10 +255,14 @@ function render(){
     :`<div class="empty">עוד אין רכבים שנמכרו.</div>`;
   $("#msgList").innerHTML=data.msgs.length?data.msgs.map((m,i)=>`<div class="msg"><p>${esc(m)}</p><button data-mdel="${i}" aria-label="מחיקה">✕</button></div>`).join("")
     :`<div class="empty">אין הודעות כרגע. הודעה שתכתוב תופיע בפס כתום בראש האתר.</div>`;
+  const revs=data.reviews||[];
+  $("#revList").innerHTML=revs.length?revs.map((r,i)=>`<div class="msg" style="align-items:flex-start"><p><b>${esc(r.name)}</b>${r.car?` · <span style="color:#6b7385">${esc(r.car)}</span>`:""}<br>${esc(r.text)}</p>
+    <div style="display:flex;flex-direction:column;gap:6px"><button data-redit="${i}" aria-label="עריכה" style="background:#eef2ff;color:#1d2d44">✏️</button><button data-rdel="${i}" aria-label="מחיקה">✕</button></div></div>`).join("")
+    :`<div class="empty">אין המלצות עדיין. המלצה שתוסיף תופיע באתר באזור "ממליצים".</div>`;
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  ["cars","sold","msgs"].forEach(t=>$("#p"+t[0].toUpperCase()+t.slice(1)).hidden=t!==b.dataset.tab);
+  ["cars","sold","msgs","revs"].forEach(t=>$("#p"+t[0].toUpperCase()+t.slice(1)).hidden=t!==b.dataset.tab);
   $("#fab").hidden=b.dataset.tab!=="cars";
 });
 
@@ -260,10 +280,21 @@ document.addEventListener("click",e=>{
   else if(d.back!==undefined){const i=+d.back,s=data.sold[i];if(!confirm(`להחזיר את ${s.make} ${s.model} למכירה?`))return;
     withSave("מחזיר למכירה...",async()=>{data.cars.push(s.car||{make:s.make,model:s.model,year:s.year,imgs:s.src?[s.src]:[],tiktok:s.tiktok||"",feats:[],tags:[]});data.sold.splice(i,1);await saveData("Car back on sale");},"הוחזר למכירה ✓");}
   else if(d.sdel!==undefined){if(confirm("למחוק את הרכב מ\"נמכרו לאחרונה\"?"))withSave("מוחק...",async()=>{data.sold.splice(+d.sdel,1);await saveData("Remove sold car");},"נמחק ✓");}
+  else if(d.rdel!==undefined){const r=data.reviews[+d.rdel];if(confirm(`למחוק את ההמלצה של ${r.name}?`))withSave("מוחק המלצה...",async()=>{data.reviews.splice(+d.rdel,1);await saveData("Remove review");},"ההמלצה הוסרה ✓");}
+  else if(d.redit!==undefined){const r=data.reviews[+d.redit];revIdx=+d.redit;$("#revName").value=r.name||"";$("#revCar").value=r.car||"";$("#revText").value=r.text||"";$("#revTitle").textContent="עריכת המלצה";$("#addRev").textContent="שמירת השינויים";$("#cancelRev").style.display="";window.scrollTo({top:0,behavior:"smooth"});}
   else if(d.mdel!==undefined){withSave("מוחק הודעה...",async()=>{data.msgs.splice(+d.mdel,1);await saveData("Remove announcement");},"ההודעה הוסרה ✓");}
 });
 $("#addMsg").onclick=()=>{const t=$("#newMsg").value.trim();if(!t)return toast("כתוב הודעה קודם",true);
   withSave("מפרסם...",async()=>{data.msgs.unshift(t);await saveData("Add announcement");$("#newMsg").value="";},"ההודעה פורסמה ✓");};
+
+let revIdx=-1;
+const resetRev=()=>{revIdx=-1;["#revName","#revCar","#revText"].forEach(id=>$(id).value="");$("#revTitle").textContent="המלצה חדשה";$("#addRev").textContent="פרסום ההמלצה";$("#cancelRev").style.display="none";};
+$("#cancelRev").onclick=resetRev;
+$("#addRev").onclick=()=>{const r={name:$("#revName").value.trim(),car:$("#revCar").value.trim(),text:$("#revText").value.trim()};
+  if(!r.name||!r.text)return toast("כתוב שם והמלצה",true);
+  if(!r.car)delete r.car;
+  const i=revIdx;
+  withSave("שומר המלצה...",async()=>{data.reviews=data.reviews||[];if(i>=0)data.reviews[i]=r;else data.reviews.push(r);await saveData(i>=0?"Edit review":"Add review");resetRev();},i>=0?"ההמלצה עודכנה ✓":"ההמלצה פורסמה ✓");};
 
 /* ---------- טופס רכב ---------- */
 const F=["make","model","year","km","price","hand","test","owner","gear","fuel","trim","color","tiktok"];
