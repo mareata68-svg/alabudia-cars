@@ -150,28 +150,6 @@
     "images/uploads/1796644847843-7-c9iq.jpg",
     "images/uploads/1796644849994-8-wjgn.jpg"
    ]
-  },
-  {
-   "make": "טויוטה",
-   "model": "היילקס",
-   "year": 2020,
-   "imgs": [
-    "images/sold/sold1.jpg"
-   ],
-   "tiktok": "7695388943201602824",
-   "feats": [],
-   "tags": []
-  },
-  {
-   "make": "מרצדס",
-   "model": "CLS 350",
-   "year": 2013,
-   "imgs": [
-    "images/sold/sold4.jpg"
-   ],
-   "tiktok": "7665776028651965717",
-   "feats": [],
-   "tags": []
   }
  ],
  "sold": [
@@ -227,6 +205,29 @@
    }
   },
   {
+   "make": "טויוטה",
+   "model": "היילקס",
+   "year": 2020,
+   "src": "images/sold/sold1.jpg",
+   "good": "לבן, קשוח, מרשים ומלא נוכחות",
+   "chips": [
+    "טנדר",
+    "לבן"
+   ],
+   "tiktok": "7695388943201602824",
+   "car": {
+    "make": "טויוטה",
+    "model": "היילקס",
+    "year": 2020,
+    "imgs": [
+     "images/sold/sold1.jpg"
+    ],
+    "tiktok": "7695388943201602824",
+    "feats": [],
+    "tags": []
+   }
+  },
+  {
    "make": "מאזדה",
    "model": "3 Spirit",
    "year": 2021,
@@ -237,6 +238,29 @@
     "2.0 בנזין"
    ],
    "tiktok": "7672813250085408020"
+  },
+  {
+   "make": "מרצדס",
+   "model": "CLS 350",
+   "year": 2013,
+   "src": "images/sold/sold4.jpg",
+   "good": "יוקרה, עוצמה ועיצוב ספורטיבי",
+   "chips": [
+    "טסט 4/2027",
+    "יד 3"
+   ],
+   "tiktok": "7665776028651965717",
+   "car": {
+    "make": "מרצדס",
+    "model": "CLS 350",
+    "year": 2013,
+    "imgs": [
+     "images/sold/sold4.jpg"
+    ],
+    "tiktok": "7665776028651965717",
+    "feats": [],
+    "tags": []
+   }
   },
   {
    "make": "סקודה",
