@@ -171,3 +171,74 @@ function ownerBar() {
   document.body.prepend(b);
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ownerBar); else ownerBar();
+
+/* ===== כל הסרטונים מהטיקטוק (רכבים מהמגרש) – [מספר סרטון, כותרת] =====
+   סרטון חדש? מוסיפים שורה למעלה: ["מספר הסרטון","שם הרכב"] */
+const TIKTOK_VIDEOS = [
+  ["7709237137421438229","רכב מהמגרש"],["7709229969649454357","סקודה סופרב L&K 4X4"],["7708346611994397973","רכב מהמגרש"],
+  ["7708345016539811092","סקודה סופרב"],["7706628768269552917","רכב מהמגרש"],["7706625100501552436","אינפיניטי Q50"],
+  ["7706194164907625749","רכב מהמגרש"],["7703223177618476289","רכב מהמגרש"],["7702112093591489812","רכב מהמגרש"],
+  ["7700573481674476820","סקודה אוקטביה"],["7700570263250832660","סקודה"],["7699887279535312135","רכב מהמגרש"],
+  ["7699882437693754632","רכב מהמגרש"],["7699111360898075912","סקודה"],["7698362394531220743","סקודה"],
+  ["7698359285616594194","סקודה סופרב"],["7696085346555071751","רכב מהמגרש"],["7695388943201602824","טויוטה היילקס"],
+  ["7684011280201551124","רכב מהמגרש"],["7684007238775852309","רכב מהמגרש"],["7683098193927736597","אינפיניטי Q50"],
+  ["7681216376933109012","סקודה סופרב 4X4"],["7680970576382496020","רכב מהמגרש"],["7680122584242851092","רכב מהמגרש"],
+  ["7677526512047770901","רכב מהמגרש"],["7676791667004804373","רכב מהמגרש"],["7676789319499140372","טויוטה קורולה"],
+  ["7675401998589627668","טויוטה קורולה"],["7675401063012289813","טויוטה"],["7672815777283886357","מאזדה 3"],
+  ["7672813250085408020","מאזדה 3"],["7670424931531771156","רכב מהמגרש"],["7669772732220902677","טויוטה קורולה"],
+  ["7666861979948092692","סקודה"],["7666796265535032596","רכב מהמגרש"],["7665782863899659541","רכב מהמגרש"],
+  ["7665776028651965717","מרצדס CLS 350"],["7664986335786077460","סקודה סופרב 4X4"],["7660261806161546516","רכב מהמגרש"],
+  ["7660250688403852565","מאזדה 3"],["7660162307657420053","מאזדה"],["7659513441719258389","סקודה"],
+  ["7658396351830478100","רכב מהמגרש"],["7657252284866268436","סקודה אוקטביה"],["7655278495156800789","סקודה סופרב Sportline 4X4"],
+  ["7654538885191601428","סיטרואן ברלינגו"],["7650117117064301844","רכב מהמגרש"],["7649011523146304788","סקודה"],
+  ["7648689676940774677","טויוטה"],["7648344460937432341","סקודה"],["7648343678855040277","סקודה"],
+  ["7647486335271439637","סקודה"],["7646727003781090581","סקודה סופרב 4X4"],["7646719817101184277","סקודה"],
+  ["7646096949510425877","רכב מהמגרש"],["7645984433597680917","סקודה"],["7642826550336933141","רכב מהמגרש"],
+  ["7642814426374016276","סקודה"],["7642767347182521621","קיה פיקנטו"],["7641914068797754645","סקודה"],
+  ["7640078630479006996","סקודה"],["7639434134162558229","סקודה"],["7639310338638335252","רכב מהמגרש"],
+  ["7637990207404461332","טויוטה קורולה"],["7637988166439292180","טויוטה קורולה"],
+];
+/* גלריית סרטונים: box = אלמנט, data = הנתונים (כדי לסמן למכירה / נמכר), first = כמה להציג בהתחלה */
+function renderTikTokGallery(box, data, first) {
+  if (!box) return;
+  const pic = {}, stat = {};
+  ((data && data.cars) || []).forEach(c => { if (c.tiktok) { pic[c.tiktok] = (c.imgs || [])[0]; stat[c.tiktok] = "sale"; } });
+  ((data && data.sold) || []).forEach(c => { if (c.tiktok) { pic[c.tiktok] = pic[c.tiktok] || c.src; stat[c.tiktok] = stat[c.tiktok] || "sold"; } });
+  let shown = 0;
+  const tile = ([id, label]) => {
+    const st = stat[id] === "sale" ? '<span class="tt-st bg-brand-orange text-white">למכירה</span>' : stat[id] === "sold" ? '<span class="tt-st bg-emerald-500 text-slate-950">נמכר ✓</span>' : "";
+    const bg = pic[id] ? `<img src="${pic[id]}" alt="${label}" loading="lazy" class="absolute inset-0 w-full h-full object-cover">` : `<div class="tt-name">${label}</div>`;
+    return `<a href="https://www.tiktok.com/@aadel._.reata/video/${id}" target="_blank" rel="noopener" class="tt-tile glass-panel rounded-3xl overflow-hidden block group">
+      <div class="tt-frame">${bg}<div class="tt-shade"></div><span class="tt-play"><i class="fa-solid fa-play"></i></span>${st}<span class="tt-logo"><i class="fa-brands fa-tiktok"></i></span></div>
+      <div class="px-4 py-3 flex items-center justify-between gap-2"><b class="text-white text-sm">${label}</b><span class="text-xs text-slate-400 group-hover:text-brand-orange whitespace-nowrap">לצפייה ←</span></div></a>`;
+  };
+  const grid = box.querySelector("[data-tt-grid]"), more = box.querySelector("[data-tt-more]");
+  const add = n => { grid.insertAdjacentHTML("beforeend", TIKTOK_VIDEOS.slice(shown, shown + n).map(tile).join("")); shown = Math.min(TIKTOK_VIDEOS.length, shown + n); if (more) more.style.display = shown < TIKTOK_VIDEOS.length ? "" : "none"; };
+  add(first || 6);
+  if (more) more.onclick = () => add(9);
+  const st = document.createElement("style");
+  st.textContent = `.tt-frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,107,0,.32),transparent 60%),linear-gradient(160deg,#1a2438,#070A10);display:grid;place-items:center}
+.tt-frame img{transition:transform .5s}.tt-tile:hover .tt-frame img{transform:scale(1.06)}
+.tt-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,10,16,.75),transparent 55%)}
+.tt-name{position:absolute;inset:auto 12px 18px 12px;text-align:center;font-weight:900;font-size:clamp(18px,4.5vw,26px);line-height:1.15;background:linear-gradient(180deg,#fff 20%,#FFE4D1 60%,#FF8A33);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;z-index:1}
+.tt-play{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,#FF9238,#FF6B00);box-shadow:0 0 30px rgba(255,107,0,.6);transition:transform .2s}
+.tt-tile:hover .tt-play{transform:scale(1.1)}
+.tt-logo{position:absolute;top:12px;left:12px;z-index:2;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
+.tt-st{position:absolute;top:12px;right:12px;z-index:2;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:900}`;
+  document.head.appendChild(st);
+}
+
+/* ===== ממליצים – מוצגים רק המלצות שאושרו (data.json → reviews) ===== */
+function renderReviews(box, data) {
+  const list = (data && data.reviews) || [];
+  if (!box) return;
+  if (!list.length) { box.remove(); return; }
+  const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  box.querySelector("[data-rv-grid]").innerHTML = list.map(r => `<figure class="glass-panel rounded-3xl p-6 flex flex-col gap-4 hover:border-brand-orange/50 transition-all">
+    <div class="flex items-center justify-between"><div class="text-amber-400 text-sm tracking-widest">★★★★★</div><i class="fa-solid fa-quote-left text-3xl text-brand-orange/40"></i></div>
+    <blockquote class="text-slate-200 leading-relaxed font-body text-[15px] flex-1">${e(r.text)}</blockquote>
+    <figcaption class="flex items-center gap-3 pt-3 border-t border-white/5">
+      <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-orangeLight to-brand-orangeDark grid place-items-center font-black text-white text-lg">${e((r.name || "?").trim()[0])}</span>
+      <div><div class="font-extrabold text-white">${e(r.name)}</div>${r.car ? `<div class="text-xs text-slate-400">${e(r.car)}</div>` : ""}</div>
+    </figcaption></figure>`).join("");
+}

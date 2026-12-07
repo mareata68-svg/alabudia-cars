@@ -1,452 +1,301 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אלעבודיה עסקי רכב · הרכב הבא שלך מחכה</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלעבודיה עסקי רכב | הצעה מותאמת אישית – מימון מלא ללא מקדמה</title>
+<meta name="description" content="אלעבודיה עסקי רכב – רכבים נבחרים במצב מעולה, 100% מימון ללא מקדמה, טרייד-אין לכל רכב ובדיקה מקיפה לפני קנייה. 053-5600042">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070A10">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אלעבודיה">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Heebo','Assistant','sans-serif'], body: ['Assistant','Heebo','sans-serif'] },
+  colors: { brand: { orange:'#FF6B00', orangeLight:'#FF9238', orangeDark:'#C94E00', dark:'#070A10', surface:'#0E1420', card:'#131B2B', whatsapp:'#25D366' } },
+  boxShadow: { 'glow':'0 0 40px -6px rgba(255,107,0,0.42)', 'glow-sm':'0 0 20px -4px rgba(255,107,0,0.45)', 'glass':'0 12px 36px 0 rgba(0,0,0,0.55)' }
+} } };
+</script>
 <style>
-:root{--ink:#0b0f1a;--ink2:#141c2e;--paper:#f6f4ef;--accent:#ff6b2c;--accent2:#ffb347;--muted:#6b7385;--line:#e4e1d8;--ok:#1f9d6b;--wa:#25d366}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Heebo",system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.btn{border:0;cursor:pointer;border-radius:14px;padding:15px 28px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;gap:10px;justify-content:center;white-space:nowrap;transition:transform .15s,box-shadow .25s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-accent{background:linear-gradient(135deg,var(--accent),#ff8a3d);color:#fff;box-shadow:0 14px 30px -10px rgba(255,107,44,.7)}
-.btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -12px rgba(37,211,102,.7)}
-.btn-line{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
-.kicker{color:var(--accent);font-weight:800;font-size:14px;letter-spacing:.5px;display:block;margin-bottom:8px}
-h2.title{font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-1px;line-height:1.08}
-
-/* ---------- top bar ---------- */
-.top{position:absolute;inset:0 0 auto 0;z-index:10;color:#fff}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
-.logo small{display:block;font-weight:400;font-size:12px;opacity:.65;margin-top:-6px}
-.top a.phone{font-weight:800;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:9px 16px;border-radius:12px;direction:ltr}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;background:var(--ink);color:#fff;overflow:hidden;display:flex;align-items:center;padding:110px 0 90px}
-.hero::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,44,.35),transparent 65%);top:-300px;left:-250px;animation:glow 8s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(70,110,200,.3),transparent 65%);bottom:-300px;right:-200px}
-@keyframes glow{to{transform:translate(80px,60px) scale(1.1)}}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;width:100%}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:7px 15px;margin-bottom:24px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.22);animation:pulse 1.8s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
-.hero h1{font-size:clamp(42px,6.4vw,84px);font-weight:900;line-height:.98;letter-spacing:-2.5px}
-.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:20px;font-weight:300;opacity:.75;margin:24px 0 34px;max-width:500px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:22px;margin-top:40px;flex-wrap:wrap;font-size:14px;opacity:.85}
-.trust span{display:flex;align-items:center;gap:7px}
-.trust b{color:var(--accent2)}
-.stage{position:relative;height:440px}
-.road{position:absolute;bottom:40px;left:-20%;right:-20%;height:120px;background:linear-gradient(180deg,#1a2236,#0e1424);transform:perspective(500px) rotateX(55deg);border-top:2px solid rgba(255,255,255,.08);overflow:hidden}
-.road::after{content:"";position:absolute;top:50%;left:0;width:200%;height:6px;background:repeating-linear-gradient(90deg,var(--accent2) 0 60px,transparent 60px 120px);animation:lines 1s linear infinite;opacity:.8}
-@keyframes lines{to{transform:translateX(-120px)}}
-.stage .car{position:absolute;bottom:70px;left:0;right:0;animation:drive 1.4s cubic-bezier(.2,.8,.2,1) both,bob 3s ease-in-out 1.4s infinite}
-.stage .car svg{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
-@keyframes drive{from{transform:translateX(-120%)}}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.float{position:absolute;background:#fff;color:var(--ink);padding:12px 16px;border-radius:16px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);font-size:13px;animation:in .6s both}
-.float b{display:block;font-size:18px;font-weight:900}
-.f1{top:20px;right:4%;animation-delay:1s}.f2{top:120px;left:0;animation-delay:1.3s}
-@keyframes in{from{opacity:0;transform:translateY(15px)}}
-.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;opacity:.5;font-size:13px;color:#fff;animation:bob 2s infinite}
-
-/* ---------- numbers strip ---------- */
-.strip{background:linear-gradient(90deg,var(--accent),#ff8a3d);color:#fff}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:26px 24px;text-align:center}
-.strip b{font-size:34px;font-weight:900;display:block;line-height:1}
-.strip span{font-size:14px;opacity:.9}
-
-/* ---------- sections ---------- */
-section{padding:90px 0}
-.center{text-align:center;max-width:640px;margin:0 auto 50px}
-.center p{color:var(--muted);font-size:17px;margin-top:12px}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.benefit{background:#fff;border-radius:24px;padding:32px;border:1px solid var(--line);position:relative;overflow:hidden;transition:.3s}
-.benefit:hover{transform:translateY(-6px);box-shadow:0 25px 45px -25px rgba(11,15,26,.35)}
-.benefit .num{position:absolute;top:-10px;left:14px;font-size:110px;font-weight:900;color:#f1eee6;line-height:1;z-index:0}
-.benefit>*{position:relative}
-.benefit .ic{width:56px;height:56px;border-radius:16px;background:var(--ink);display:grid;place-items:center;margin-bottom:18px}
-.benefit h3{font-size:21px;font-weight:800;margin-bottom:8px}
-.benefit p{color:var(--muted)}
-
-.featured{background:var(--ink);color:#fff;border-radius:40px;margin:0 16px;padding:90px 0}
-.featured .center p{color:rgba(255,255,255,.6)}
-.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media (max-width:1150px){.cars{grid-template-columns:repeat(2,1fr)}}
-.cars .fcar{padding:16px}.cars .fcar .pr{font-size:20px;white-space:nowrap}.cars .fcar .row a{white-space:nowrap}.cars .fcar h3{font-size:18px}
-.fcar{background:linear-gradient(180deg,#1b2438,#121a2b);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:22px;transition:.3s}
-.fcar:hover{transform:translateY(-6px);border-color:rgba(255,107,44,.5)}
-.fcar .img{background:radial-gradient(ellipse at center,rgba(255,255,255,.08),transparent 70%);border-radius:18px;padding:16px 0}
-.fcar svg{width:100%}
-.fcar .img{position:relative;aspect-ratio:16/10;overflow:hidden;padding:0}
-.fcar .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.fcar:hover .img img{transform:scale(1.06)}
-.fcar .credit{position:absolute;bottom:6px;right:8px;font-size:10px;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:6px}
-.fcar .credit a{text-decoration:underline}
-.fcar h3{font-size:21px;font-weight:800;margin-top:10px}
-.fcar .meta{opacity:.6;font-size:14px}
-.fcar .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
-.fcar .pr{font-size:24px;font-weight:900}
-.fcar .pr small{display:block;font-size:12px;opacity:.55;font-weight:400}
-.fcar a{background:rgba(255,255,255,.08);padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px}
-.fcar a:hover{background:var(--accent)}
-.more{text-align:center;margin-top:40px}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative}
-.steps::before{content:"";position:absolute;top:34px;right:16%;left:16%;border-top:2px dashed var(--line)}
-.step{text-align:center;position:relative}
-.step .n{width:68px;height:68px;border-radius:50%;background:#fff;border:2px solid var(--accent);color:var(--accent);font-weight:900;font-size:26px;display:grid;place-items:center;margin:0 auto 16px}
-.step h4{font-size:19px}
-.step p{color:var(--muted);font-size:15px}
-
-/* ---------- lead form ---------- */
-.lead{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(11,15,26,.35)}
-.lead-side{background:linear-gradient(160deg,var(--accent),#ff9248);color:#fff;padding:50px;position:relative;overflow:hidden}
-.lead-side h2{font-size:38px;font-weight:900;line-height:1.08;letter-spacing:-1px}
-.lead-side p{opacity:.9;margin:16px 0 26px}
-.lead-side ul{list-style:none}
-.lead-side li{margin-bottom:10px;display:flex;gap:10px;font-weight:500}
-.lead-side li::before{content:"✓";width:24px;height:24px;flex:none;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:13px}
-.lead-side .big{position:absolute;bottom:-30px;left:-40px;width:340px;opacity:.25}
-.lead form{padding:50px}
-.lead form h3{font-size:24px;margin-bottom:20px}
-.f{margin-bottom:14px}
-.f label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
-.f input,.f select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;background:#fbfaf7;outline:none;transition:.2s;font-size:16px}
-.f input:focus,.f select:focus{border-color:var(--accent);background:#fff}
-.opts{display:flex;gap:8px;flex-wrap:wrap}
-.opts label{margin:0;cursor:pointer}
-.opts input{display:none}
-.opts span{display:inline-block;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--ink);transition:.2s}
-.opts input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
-.lead form .btn{width:100%;margin-top:8px}
-.fine{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
-.done{text-align:center;padding:40px 10px;display:none}
-.done .check{width:80px;height:80px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes pop{from{transform:scale(0)}}
-
-/* ---------- reviews ---------- */
-.sold{background:linear-gradient(180deg,var(--ink) 0%,#16223a 100%);color:#fff;position:relative;overflow:hidden}
-.sold .title{color:#fff}.sold .center p{color:rgba(255,255,255,.65)}
-.sold-ctrl{display:flex;gap:10px;justify-content:center;margin-top:18px}
-.sold-ctrl button{width:48px;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;transition:.2s}
-.sold-ctrl button:hover{background:var(--accent);border-color:var(--accent)}
-.sold-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:26px max(24px,calc((100vw - 1152px)/2)) 24px;scrollbar-width:none}
-.sold-track::-webkit-scrollbar{display:none}
-.scard{flex:0 0 300px;min-width:0;scroll-snap-align:start;background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 25px 50px -25px rgba(0,0,0,.7);transition:transform .35s}
-.scard:hover{transform:translateY(-6px) rotate(-.4deg)}
-.scard .im{position:relative;aspect-ratio:4/3;overflow:hidden}
-.scard .im img{width:100%;height:100%;object-fit:cover}
-.stamp{position:absolute;top:16px;left:-38px;transform:rotate(-35deg);background:#e03131;color:#fff;font-weight:900;font-size:15px;letter-spacing:1px;padding:6px 48px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
-.scard .yr{position:absolute;bottom:10px;right:10px;background:rgba(13,19,33,.8);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:9px}
-.scard .bd2{padding:16px 18px 18px}
-.scard h3{font-size:19px;font-weight:900;line-height:1.2}
-.scard .good{display:flex;gap:8px;margin-top:8px;color:#3b4252;font-size:14.5px}
-.scard .good::before{content:"★";color:var(--accent2);font-size:16px;line-height:1.3}
-.scard .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.scard .chips2 span{background:#f3f1ec;border-radius:8px;padding:3px 9px;font-size:12.5px}
-.scard .chips2 a{text-decoration:underline}
-.sold-dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.sold-dots button{width:9px;height:9px;border-radius:99px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0;transition:.3s}
-.sold-dots button.on{width:28px;background:var(--accent)}
-.sold-cta{text-align:center;margin-top:26px;color:rgba(255,255,255,.75)}
-.sold-cta a{color:var(--accent2);font-weight:800;text-decoration:underline}
-@media (max-width:600px){.scard{flex-basis:78vw}}
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.rev{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line)}
-.rev .s{color:var(--accent2);letter-spacing:2px}
-.rev p{margin:10px 0 16px}
-.rev b{display:block}
-.rev small{color:var(--muted)}
-
-/* ---------- FAQ ---------- */
-.faq{max-width:780px;margin:0 auto}
-details{background:#fff;border-radius:18px;margin-bottom:12px;border:1px solid var(--line);overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;color:var(--accent);transition:.25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 24px 20px;color:var(--muted)}
-
-/* ---------- final cta ---------- */
-.final{background:var(--ink);color:#fff;text-align:center;padding:100px 0;position:relative;overflow:hidden}
-.final::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 120%,rgba(255,107,44,.4),transparent)}
-.final .wrap{position:relative}
-.final h2{font-size:clamp(34px,5vw,58px);font-weight:900;letter-spacing:-1.5px;line-height:1.05}
-.final p{opacity:.7;font-size:19px;margin:16px 0 32px}
-.final .cta-row{justify-content:center}
-footer{background:#070a12;color:rgba(255,255,255,.5);font-size:13px;padding:22px 0;text-align:center}
-
-.wa-float{position:fixed;bottom:22px;left:22px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.8);transition:.2s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2s infinite}
-@keyframes ring{to{transform:scale(1.5);opacity:0}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
-.reveal.vis{opacity:1;transform:none}
-
-@media (max-width:900px){
-  .hero .wrap,.lead{grid-template-columns:1fr}
-  .stage{height:280px;order:-1}
-  .stage .car{bottom:50px}
-  .f1{top:0;right:2%;padding:8px 12px}.f1 b{font-size:15px}
-  .f2{display:none}
-  .benefits,.cars,.revs,.steps{grid-template-columns:1fr}
-  .steps::before{display:none}
-  .strip .wrap{grid-template-columns:1fr 1fr;gap:18px}
-  .lead-side,.lead form{padding:32px}
-  .featured{border-radius:28px;margin:0 10px}
-}
-@media (max-width:480px){.top a.phone span{display:none}.hero p{font-size:17px}}
+body{background-color:#070A10;color:#F8FAFC;font-family:'Heebo',sans-serif;overflow-x:hidden}
+.bg-grid-pattern{background-image:radial-gradient(circle at 75% 8%,rgba(255,107,0,.14) 0%,rgba(7,10,16,0) 52%),radial-gradient(circle at 20% 25%,rgba(30,58,138,.12) 0%,rgba(7,10,16,0) 50%),linear-gradient(to right,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.022) 1px,transparent 1px);background-size:100% 100%,100% 100%,40px 40px,40px 40px}
+.glass-header{background:rgba(7,10,16,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+.glass-panel{background:rgba(19,27,43,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09)}
+.glass-badge-dark{background:rgba(10,15,26,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.brand-wordmark{background:linear-gradient(180deg,#FFFFFF 15%,#FFE4D1 65%,#FF8A33 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* לוגו תלת-ממדי גדול מאחורי הרכב */
+.hero-brand{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:0;pointer-events:none;user-select:none;white-space:nowrap;line-height:1;font-weight:900;font-size:clamp(68px,9vw,132px);letter-spacing:-3px;background:linear-gradient(180deg,#FFFFFF 10%,#FFE4D1 45%,#FF8A33 80%,#C94E00 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #C94E00) drop-shadow(0 2px 0 #9a3412) drop-shadow(0 2px 0 #7c2d12) drop-shadow(0 16px 22px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(255,107,0,.3))}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#1A2438;border:1px solid rgba(255,255,255,.08)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;height:22px;width:22px;border-radius:50%;background:linear-gradient(135deg,#FF9238,#FF6B00);border:3px solid #fff;margin-top:-8px;box-shadow:0 0 16px rgba(255,107,0,.85);transition:transform .15s}
+input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:#1A2438}
+input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;background:#FF6B00;border:3px solid #fff}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.animate-float-slow{animation:floatSlow 4.5s ease-in-out infinite}
+.animate-float-delayed{animation:floatSlow 5.2s ease-in-out 1.4s infinite}
+@keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+.heart-pop{animation:heartPop .3s cubic-bezier(.175,.885,.32,1.275)}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#070A10}::-webkit-scrollbar-thumb{background:#1E293B;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#FF6B00}
+.sold-track{scroll-snap-type:x mandatory;scrollbar-width:none}.sold-track::-webkit-scrollbar{display:none}.sold-track>*{scroll-snap-align:start}
+.own-edit{display:block;text-align:center;margin-top:10px;padding:10px;border-radius:14px;border:2px dashed #FF6B00;color:#FF9238;font-weight:800;background:rgba(255,107,0,.08)}
+.line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.vid iframe{width:100%;height:560px;max-height:75vh;border:0;border-radius:16px;background:#000}
+.soc{box-shadow:none!important}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0d1321">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="images/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="אלעבודיה">
 </head>
-<body>
-
-<div class="top"><div class="wrap">
-  <a href="#" class="logo"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#fff"/></svg></span><span>אלעבודיה<small>עסקי רכב</small></span></a>
-  <a class="phone" href="tel:0535600042"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>053-5600042</span></a>
-</div></div>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><i></i> מכירה · קנייה · החלפה</span>
-      <h1>הרכב הבא שלך<br><span class="grad">כבר מחכה לך.</span></h1>
-      <p>אלעבודיה עסקי רכב – רכבים נבחרים במצב מעולה, עסקה הוגנת ושקופה, מימון מלא ללא מקדמה והחלפה לכל רכב.</p>
-      <div class="cta-row">
-        <a href="#lead" class="btn btn-accent">אני רוצה הצעה ←</a>
-        <a href="https://wa.me/972535600042?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%2F%D7%AA%20%D7%A8%D7%9B%D7%91" target="_blank" rel="noopener" class="btn btn-wa">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7-3.9-3.4-4-3.6-1-1.3-1-2.4.6-1.7.8-2 .5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6s.7 1.2 1.6 2a7 7 0 0 0 2.2 1.3c.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3s.1.7-.1 1.3z"/></svg>
-          וואטסאפ
-        </a>
+<body class="bg-grid-pattern antialiased selection:bg-brand-orange selection:text-white pb-28 md:pb-24">
+<header class="sticky top-0 z-50 glass-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+    <a href="#" class="flex items-center gap-3.5 group select-none">
+      <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF9A44] via-[#FF6B00] to-[#B84300] p-[1.5px] shadow-glow-sm group-hover:shadow-glow group-hover:scale-105 transition-all duration-300">
+        <div class="w-full h-full rounded-[14.5px] bg-gradient-to-b from-[#FF7B1C] to-[#D95300] flex items-center justify-center relative overflow-hidden">
+          <div class="absolute -top-4 -right-4 w-12 h-10 bg-white/25 rounded-full blur-md pointer-events-none"></div>
+          <div class="absolute inset-x-2 top-0 h-[1px] bg-white/50"></div>
+          <svg class="w-8 h-8 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]" viewBox="0 0 40 40" fill="none">
+            <path d="M8.5 25.5C6.9 22.8 6.5 19.4 7.5 16.1C9.2 10.4 14.9 6.8 20.9 7.5C26.9 8.2 31.6 13.0 32.2 19.0C32.5 21.4 31.9 23.7 30.8 25.6" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M11.5 13L13.2 14.4" stroke="white" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 9.5V11.8" stroke="white" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28.5 13L26.8 14.4" stroke="white" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 21L26.8 14.2" stroke="#070A10" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="2.6" fill="#070A10" stroke="white" stroke-width="1.4"/>
+            <path d="M7.5 28.5C11.5 26.2 16.2 25.2 21.5 25.5C26.2 25.8 30.2 27.1 33 28.8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12.5 31.5H27.5" stroke="white" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
-      <div class="trust">
-        <span><b>✓</b> בדיקה מלאה לפני קנייה</span>
-        <span><b>✓</b> מימון מלא ללא מקדמה</span>
-        <span><b>✓</b> החלפה לכל רכב</span>
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1.5">
+          <span class="text-2xl sm:text-[28px] font-black tracking-tight leading-none brand-wordmark drop-shadow-sm">אלעבודיה</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-2"></span>
+        </div>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="h-[1px] w-3 bg-brand-orange/80"></span>
+          <span class="text-[11px] sm:text-xs font-bold text-slate-300 tracking-[0.22em]">עסקי רכב</span>
+        </div>
       </div>
-    </div>
-    <div class="stage">
-      <div class="road"></div>
-      <div class="car" id="heroCar"></div>
-      <div class="float f1"><small>מימון מלא</small><b>ללא מקדמה</b></div>
-      <div class="float f2"><small>טרייד-אין</small><b>הרכב הישן = מקדמה</b></div>
+    </a>
+
+    <div class="flex items-center gap-2.5 sm:gap-3.5">
+      <a href="tel:0535600042" class="flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-brand-orange to-brand-orangeLight hover:brightness-110 text-white font-extrabold text-sm sm:text-base px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-glow-sm hover:shadow-glow transition-all active:scale-95">
+        <i class="fa-solid fa-phone-volume text-sm animate-pulse hidden sm:inline"></i>
+        <span dir="ltr" class="tracking-wide">053-5600042</span>
+      </a>
     </div>
   </div>
-  <div class="scroll-hint">גללו למטה ↓</div>
 </header>
 
-<div class="strip"><div class="wrap">
-  <div><b data-count="4100">0</b><span>עוקבים בטיקטוק</span></div>
-  <div><b>₪0</b><span>מקדמה במימון מלא</span></div>
-  <div><b data-count="4">0</b><span>רכבים במלאי</span></div>
-  <div><b>100%</b><span>מימון אפשרי</span></div>
-</div></div>
-
-<section>
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">למה אלעבודיה?</span><h2 class="title">קונים רכב בראש שקט</h2><p>כל מה שצריך כדי לצאת מהמגרש עם חיוך – ולהמשיך לחייך גם אחרי שנה.</p></div>
-    <div class="benefits">
-      <div class="benefit reveal"><span class="num">01</span><div class="ic"><svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>בדיקה מלאה לפני קנייה</h3><p>אפשר לבדוק את הרכב לפני שסוגרים – עסקה הוגנת ושקופה, בלי הפתעות.</p></div>
-      <div class="benefit reveal"><span class="num">02</span><div class="ic"><svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><h3>מימון שמתאים לך</h3><p>תשלומים חודשיים נוחים, גם בלי מקדמה. אישור עקרוני מהיר, ישר מהמגרש.</p></div>
-      <div class="benefit reveal"><span class="num">03</span><div class="ic"><svg width="26" height="26" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6"/></svg></div><h3>החלפה לכל רכב</h3><p>מגיעים עם הרכב הנוכחי – והוא נכנס כחלק מהעסקה.</p></div>
-    </div>
-  </div>
-</section>
-
-<div class="featured">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">חם במגרש</span><h2 class="title">רכבים נבחרים השבוע</h2><p>מבחר מצומצם של רכבים שנכנסו לאחרונה. כדאי למהר – הם לא נשארים הרבה זמן.</p></div>
-    <div class="cars" id="cars"></div>
-    <div class="more"><a href="index.html#cars" class="btn btn-line">לכל המלאי במגרש ←</a></div>
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">איך זה עובד</span><h2 class="title">שלושה צעדים לרכב חדש</h2></div>
-    <div class="steps">
-      <div class="step reveal"><div class="n">1</div><h4>משאירים פרטים</h4><p>דקה אחת בטופס או הודעת וואטסאפ.</p></div>
-      <div class="step reveal"><div class="n">2</div><h4>מקבלים התאמה</h4><p>נחזור אליכם עם רכבים שמתאימים לתקציב ולצרכים.</p></div>
-      <div class="step reveal"><div class="n">3</div><h4>נסיעת מבחן ויוצאים</h4><p>מגיעים למגרש, נוהגים, חותמים – והמפתחות אצלכם.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="lead" style="padding-top:0">
-  <div class="wrap">
-    <div class="lead reveal">
-      <div class="lead-side">
-        <h2>נמצא לך את<br>הרכב המושלם</h2>
-        <p>ספרו לנו מה אתם מחפשים – ואנחנו נחזור אליכם עם ההצעות הכי טובות מהמגרש.</p>
-        <ul><li>שיחה בלי התחייבות</li><li>הצעה מותאמת לתקציב</li><li>אפשרות מימון וטרייד-אין</li></ul>
-        <div class="big" id="sideCar"></div>
+<!-- ===== פתיח ===== -->
+<section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 overflow-hidden">
+  <div class="absolute top-10 left-1/4 w-96 h-96 bg-brand-orange/20 rounded-full blur-[135px] pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-6 text-right">
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-emerald-500/35">
+        <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span></span>
+        <span class="text-xs sm:text-sm font-bold text-slate-100">מכירה <span class="text-brand-orange mx-1">•</span> קנייה <span class="text-brand-orange mx-1">•</span> החלפה – מאז 2016</span>
       </div>
-      <form id="leadForm">
-        <h3>השאירו פרטים ונחזור אליכם</h3>
-        <div class="f"><label>שם מלא</label><input required placeholder="איך קוראים לכם?"></div>
-        <div class="f"><label>טלפון</label><input required type="tel" pattern="0[0-9\-]{8,11}" placeholder="05X-XXXXXXX"></div>
-        <div class="f"><label>איזה רכב מעניין אתכם?</label>
-          <div class="opts">
-            <label><input type="radio" name="t" value="משפחתי" checked><span>משפחתי</span></label>
-            <label><input type="radio" name="t" value="SUV"><span>SUV / שטח</span></label>
-            <label><input type="radio" name="t" value="קטן"><span>קטן לעיר</span></label>
-            <label><input type="radio" name="t" value="חשמלי"><span>חשמלי / היברידי</span></label>
-          </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.12] tracking-tight">הרכב הבא שלך<span class="block mt-1.5 text-transparent bg-clip-text bg-gradient-to-l from-brand-orange via-amber-400 to-brand-orangeLight">כבר מחכה לך.</span></h1>
+      <p class="text-base sm:text-xl text-slate-300 font-body leading-relaxed">ספרו לנו מה אתם מחפשים – ותקבלו הצעה מותאמת מהמגרש. <strong class="text-white">100% מימון ללא מקדמה</strong>, טרייד-אין הוגן לכל רכב ובדיקה מקיפה לפני קנייה.</p>
+      <div class="flex flex-col sm:flex-row gap-3.5">
+        <a href="#lead" class="flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-orange to-brand-orangeLight hover:brightness-110 text-white font-extrabold text-lg px-7 py-4 rounded-2xl shadow-glow transition-all active:scale-95"><i class="fa-solid fa-bolt"></i> אני רוצה הצעה</a>
+        <a id="heroWa" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:brightness-105 text-slate-950 font-black text-lg px-7 py-4 rounded-2xl transition-all active:scale-95"><i class="fa-brands fa-whatsapp text-2xl"></i> וואטסאפ עכשיו</a>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-slate-300">
+        <span><i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> בדיקה מקיפה לפני קנייה</span>
+        <span><i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> מימון מלא ללא מקדמה</span>
+        <span><i class="fa-solid fa-circle-check text-emerald-400 ml-1"></i> החלפה לכל רכב</span>
+      </div>
+    </div>
+    <div class="lg:col-span-5 relative pt-[clamp(36px,4.6vw,62px)]">
+      <div class="hero-brand" aria-hidden="true" style="font-size:clamp(60px,7vw,104px)">אלעבודיה</div>
+      <div class="relative z-10 rounded-[2.1rem] p-2.5 glass-panel border border-white/15 shadow-2xl">
+        <div class="relative rounded-[1.6rem] overflow-hidden aspect-[4/3] bg-slate-900">
+          <img id="heroImg" src="" alt="" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-transparent to-transparent"></div>
+          <div class="absolute top-4 right-4 glass-badge-dark rounded-2xl px-4 py-3 animate-float-slow"><div class="text-[11px] font-bold text-brand-orange">מימון מלא • 100%</div><div class="text-sm font-black text-white mt-0.5">ללא מקדמה כלל ✓</div></div>
+          <div class="absolute bottom-4 left-4 glass-badge-dark rounded-2xl px-4 py-3 animate-float-delayed"><div class="text-[11px] font-bold text-slate-400">טרייד-אין</div><div class="text-sm font-black text-white mt-0.5"><i class="fa-solid fa-arrows-rotate text-brand-orange text-xs"></i> הרכב הישן = מקדמה</div></div>
         </div>
-        <div class="f"><label>תקציב משוער</label>
-          <select><option>עד ₪50,000</option><option selected>₪50,000 – ₪100,000</option><option>₪100,000 – ₪150,000</option><option>מעל ₪150,000</option><option>מעוניין/ת במימון חודשי</option></select>
-        </div>
-        <button class="btn btn-accent" type="submit">שלחו לי הצעות ←</button>
-        <div class="fine">הפרטים משמשים רק לחזרה אליכם. אין ספאם.</div>
-      </form>
-      <div class="done" id="done"><div class="check">✓</div><h3>תודה! עוד צעד אחד</h3><p style="color:var(--muted)">לחצו לשליחת הפרטים בוואטסאפ – ונציג מאלעבודיה עסקי רכב יחזור אליכם בהקדם.<br><a class="wa-send" id="waSend" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg> שליחה בוואטסאפ</a><br><br>ממהרים? חייגו <a href="tel:0535600042" style="color:var(--accent);font-weight:800">053-5600042</a></p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sold" id="sold">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">נמכרו לאחרונה</span><h2 class="title">רכבים שכבר יצאו מהמגרש</h2><p>רכבים אמיתיים שמכרנו ללקוחות – כל אחד עם הסרטון שלו בטיקטוק.</p></div>
-  </div>
-  <div class="sold-track" id="soldTrack" aria-label="רכבים שנמכרו"></div>
-  <div class="sold-dots" id="soldDots"></div>
-  <div class="sold-ctrl"><button id="soldPrev" aria-label="הקודם">→</button><button id="soldNext" aria-label="הבא">←</button></div>
-  <p class="sold-cta">מחפשים רכב דומה? <a href="https://wa.me/972535600042?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%2F%D7%AA%20%D7%A8%D7%9B%D7%91%20%D7%93%D7%95%D7%9E%D7%94" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="center reveal"><span class="kicker">שאלות נפוצות</span><h2 class="title">יש שאלות? יש תשובות</h2></div>
-    <div class="faq reveal">
-      <details open><summary>אפשר לבדוק את הרכב לפני הקנייה?</summary><p>כן. אפשר לבצע בדיקה מלאה לפני שסוגרים את העסקה.</p></details>
-      <details><summary>אפשר לקנות בלי מקדמה?</summary><p>כן, בכפוף לאישור הגוף המממן. נבנה יחד איתכם תוכנית תשלומים שמתאימה לכם.</p></details>
-      <details><summary>אתם מקבלים את הרכב הישן שלי?</summary><p>בהחלט – מחליפים לכל רכב. שלחו לנו את פרטי הרכב ונחזור אליכם עם הצעה.</p></details>
-      <details><summary>אפשר לבוא לנסיעת מבחן?</summary><p>כמובן. התקשרו או שלחו הודעה, ונתאם זמן שנוח לכם – הרכב יחכה לכם מוכן.</p></details>
-    </div>
-  </div>
-</section>
-
-<div class="final">
-  <div class="wrap">
-    <h2>מוכנים לנסיעת מבחן?</h2>
-    <p>שיחה אחת – והרכב הבא שלכם מחכה במגרש.</p>
-    <div class="cta-row">
-      <a href="tel:0535600042" class="btn btn-accent" dir="ltr">053-5600042 📞</a>
-      <a href="https://wa.me/972535600042" target="_blank" rel="noopener" class="btn btn-wa">שלחו וואטסאפ</a>
-    </div>
-    <p style="margin:34px 0 12px;font-size:15px">עקבו אחרינו ברשתות</p>
-    <div data-social="labels" style="justify-content:center"></div>
+<!-- ===== פס נתונים ===== -->
+<div class="max-w-6xl mx-auto px-4 sm:px-6">
+  <div class="glass-panel rounded-3xl grid grid-cols-2 md:grid-cols-4 divide-x divide-x-reverse divide-white/5 text-center">
+    <div class="p-5"><div class="text-3xl font-black brand-wordmark">2016</div><div class="text-xs sm:text-sm text-slate-400">פועלים מאז</div></div>
+    <div class="p-5"><div class="text-3xl font-black text-brand-orange">0 ₪</div><div class="text-xs sm:text-sm text-slate-400">מקדמה במימון מלא</div></div>
+    <div class="p-5"><div class="text-3xl font-black text-white" id="stCars">–</div><div class="text-xs sm:text-sm text-slate-400">רכבים במלאי עכשיו</div></div>
+    <div class="p-5"><div class="text-3xl font-black text-white" id="stVideos">–</div><div class="text-xs sm:text-sm text-slate-400">סרטוני רכבים בטיקטוק</div></div>
   </div>
 </div>
-<footer>© 2026 אלעבודיה עסקי רכב · 053-5600042 · <a href="mailto:adel.reate@gmail.com" dir="ltr">adel.reate@gmail.com</a> · <a href="index.html" style="text-decoration:underline">לאתר המלא</a></footer>
 
-<a class="wa-float" href="https://wa.me/972535600042" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7-3.9-3.4-4-3.6-1-1.3-1-2.4.6-1.7.8-2 .5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6s.7 1.2 1.6 2a7 7 0 0 0 2.2 1.3c.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3s.1.7-.1 1.3z"/></svg></a>
+<!-- ===== רכבים נבחרים ===== -->
+<section class="py-14 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10"><span class="text-brand-orange font-extrabold text-sm block mb-2">חם במגרש</span><h2 class="text-3xl sm:text-4xl font-black text-white">רכבים זמינים עכשיו</h2></div>
+    <div id="featured" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    <div class="text-center mt-8"><a href="index.html#inventory" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl glass-panel border border-slate-600/60 hover:border-brand-orange/60 text-white font-extrabold">לכל המלאי במגרש <i class="fa-solid fa-arrow-left text-xs"></i></a></div>
+  </div>
+</section>
 
-<script src="site.js?v=5"></script>
+<!-- ===== איך זה עובד ===== -->
+<section class="py-10 sm:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10"><span class="text-brand-orange font-extrabold text-sm block mb-2">פשוט ומהיר</span><h2 class="text-3xl sm:text-4xl font-black text-white">שלושה צעדים לרכב הבא שלך</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="glass-panel rounded-3xl p-6"><div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-orangeLight to-brand-orangeDark grid place-items-center text-xl font-black mb-4">1</div><h3 class="text-xl font-extrabold text-white mb-1">משאירים פרטים</h3><p class="text-slate-400 text-sm">דקה אחת בטופס או הודעת וואטסאפ.</p></div>
+      <div class="glass-panel rounded-3xl p-6"><div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-orangeLight to-brand-orangeDark grid place-items-center text-xl font-black mb-4">2</div><h3 class="text-xl font-extrabold text-white mb-1">מקבלים הצעה מותאמת</h3><p class="text-slate-400 text-sm">רכבים שמתאימים לתקציב ולצרכים, עם מסלול מימון וטרייד-אין.</p></div>
+      <div class="glass-panel rounded-3xl p-6"><div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-orangeLight to-brand-orangeDark grid place-items-center text-xl font-black mb-4">3</div><h3 class="text-xl font-extrabold text-white mb-1">נסיעת מבחן ויוצאים</h3><p class="text-slate-400 text-sm">מגיעים למגרש, בודקים, נוהגים – והמפתחות אצלכם.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== טופס ===== -->
+<section id="lead" class="py-10 sm:py-16 scroll-mt-24">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="glass-panel rounded-[2rem] border border-brand-orange/25 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <div class="p-7 sm:p-10 bg-gradient-to-br from-brand-orange/25 via-brand-orange/5 to-transparent">
+        <h2 class="text-3xl sm:text-4xl font-black text-white leading-tight">נמצא לך את<br>הרכב המושלם</h2>
+        <p class="text-slate-300 mt-3 font-body">ספרו לנו מה אתם מחפשים – ונחזור אליכם עם ההצעות הכי טובות מהמגרש.</p>
+        <ul class="mt-6 space-y-3 text-slate-200 font-bold">
+          <li><i class="fa-solid fa-circle-check text-emerald-400 ml-2"></i>שיחה בלי התחייבות</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-400 ml-2"></i>הצעה מותאמת לתקציב</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-400 ml-2"></i>מימון מלא וטרייד-אין</li>
+        </ul>
+      </div>
+      <div class="p-7 sm:p-10">
+        <form id="leadForm" class="space-y-4">
+          <h3 class="text-xl font-black text-white">השאירו פרטים ונחזור אליכם</h3>
+          <input required id="lName" placeholder="שם מלא" class="w-full bg-brand-dark/85 border border-slate-700 focus:border-brand-orange rounded-2xl py-3.5 px-4 text-white placeholder-slate-500 focus:outline-none">
+          <input required id="lPhone" type="tel" placeholder="טלפון" class="w-full bg-brand-dark/85 border border-slate-700 focus:border-brand-orange rounded-2xl py-3.5 px-4 text-white placeholder-slate-500 focus:outline-none">
+          <div class="grid grid-cols-2 gap-2" id="lType">
+            <label class="cursor-pointer"><input type="radio" name="t" value="משפחתי" class="peer hidden" checked><span class="block text-center py-3 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-slate-300 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange">משפחתי</span></label>
+            <label class="cursor-pointer"><input type="radio" name="t" value="מנהלים / יוקרה" class="peer hidden"><span class="block text-center py-3 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-slate-300 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange">מנהלים / יוקרה</span></label>
+            <label class="cursor-pointer"><input type="radio" name="t" value="ג׳יפ / טנדר" class="peer hidden"><span class="block text-center py-3 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-slate-300 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange">ג׳יפ / טנדר</span></label>
+            <label class="cursor-pointer"><input type="radio" name="t" value="חסכוני לעיר" class="peer hidden"><span class="block text-center py-3 rounded-xl bg-slate-800 border border-slate-700 text-sm font-bold text-slate-300 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange">חסכוני לעיר</span></label>
+          </div>
+          <select id="lBudget" class="w-full bg-brand-dark/85 border border-slate-700 focus:border-brand-orange rounded-2xl py-3.5 px-4 text-white focus:outline-none">
+            <option>עד 50,000 ₪</option><option selected>50,000 – 100,000 ₪</option><option>100,000 – 150,000 ₪</option><option>מעל 150,000 ₪</option><option>מעוניין/ת במימון חודשי</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="lTrade" class="accent-[#FF6B00] w-4 h-4"> יש לי רכב להחלפה (טרייד-אין)</label>
+          <button class="w-full py-4 rounded-2xl bg-gradient-to-r from-brand-orange to-brand-orangeLight hover:brightness-110 text-white font-extrabold text-lg shadow-glow">שלחו לי הצעות <i class="fa-solid fa-arrow-left text-sm mr-1"></i></button>
+          <p class="text-[11px] text-slate-500">הפרטים נשלחים אלינו בוואטסאפ ומשמשים רק לחזרה אליכם.</p>
+        </form>
+        <div id="done" class="hidden text-center space-y-4 py-6">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 grid place-items-center text-3xl"><i class="fa-solid fa-check"></i></div>
+          <h3 class="text-2xl font-black text-white">תודה! עוד צעד אחד</h3>
+          <p class="text-slate-400">לחצו לשליחת הפרטים בוואטסאפ – ונחזור אליכם בהקדם.</p>
+          <a id="waSend" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-brand-whatsapp text-slate-950 font-black"><i class="fa-brands fa-whatsapp text-xl"></i> שליחה בוואטסאפ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ממליצים ===== -->
+<section id="reviews" class="py-12 sm:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10"><span class="text-brand-orange font-extrabold text-sm block mb-2">הלקוחות שלנו מספרים</span><h2 class="text-3xl sm:text-4xl font-black text-white">ממליצים על אלעבודיה</h2></div>
+    <div data-rv-grid class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </div>
+</section>
+
+<!-- ===== סרטונים ===== -->
+<section id="videos" class="py-12 sm:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10"><span class="text-brand-orange font-extrabold text-sm block mb-2"><i class="fa-brands fa-tiktok"></i> ישר מהמגרש</span><h2 class="text-3xl sm:text-4xl font-black text-white">רכבים אמיתיים, סרטונים אמיתיים</h2></div>
+    <div data-tt-grid class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6"></div>
+    <div class="text-center mt-8"><button data-tt-more class="px-7 py-3.5 rounded-2xl glass-panel border border-slate-600/60 hover:border-brand-orange/60 text-white font-extrabold">עוד סרטונים <i class="fa-solid fa-chevron-down text-brand-orange mr-1"></i></button></div>
+  </div>
+</section>
+
+<!-- ===== שאלות נפוצות ===== -->
+<section class="py-12 sm:py-16">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-8"><span class="text-brand-orange font-extrabold text-sm block mb-2">שאלות נפוצות</span><h2 class="text-3xl sm:text-4xl font-black text-white">יש שאלות? יש תשובות</h2></div>
+    <div class="space-y-3">
+      <details class="glass-panel rounded-2xl p-5 group" open><summary class="font-extrabold text-white cursor-pointer list-none flex justify-between">אפשר לבדוק את הרכב לפני הקנייה?<i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition"></i></summary><p class="text-slate-400 mt-3">כן. אפשר לבצע בדיקה מקיפה לפני שסוגרים את העסקה.</p></details>
+      <details class="glass-panel rounded-2xl p-5 group"><summary class="font-extrabold text-white cursor-pointer list-none flex justify-between">אפשר לקנות בלי מקדמה?<i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition"></i></summary><p class="text-slate-400 mt-3">כן, בכפוף לאישור הגוף המממן. נבנה יחד איתכם תוכנית תשלומים שמתאימה לכם.</p></details>
+      <details class="glass-panel rounded-2xl p-5 group"><summary class="font-extrabold text-white cursor-pointer list-none flex justify-between">אתם מקבלים את הרכב הישן שלי?<i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition"></i></summary><p class="text-slate-400 mt-3">בהחלט – טרייד-אין לכל רכב. שלחו לנו את פרטי הרכב ונחזור עם הצעה.</p></details>
+      <details class="glass-panel rounded-2xl p-5 group"><summary class="font-extrabold text-white cursor-pointer list-none flex justify-between">אפשר לבוא לנסיעת מבחן?<i class="fa-solid fa-chevron-down text-brand-orange group-open:rotate-180 transition"></i></summary><p class="text-slate-400 mt-3">כמובן. התקשרו או שלחו הודעה, ונתאם זמן שנוח לכם.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== סיום ===== -->
+<section class="py-14">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="rounded-[2rem] p-8 sm:p-12 text-center bg-gradient-to-br from-brand-orange to-brand-orangeDark shadow-glow">
+      <h2 class="text-3xl sm:text-4xl font-black text-white">מוכנים לנסיעת מבחן?</h2>
+      <p class="text-white/90 mt-2 text-lg">שיחה אחת – והרכב הבא שלכם מחכה במגרש.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mt-6">
+        <a href="tel:0535600042" class="px-7 py-4 rounded-2xl bg-brand-dark text-white font-extrabold"><i class="fa-solid fa-phone text-brand-orange ml-1"></i> <span dir="ltr">053-5600042</span></a>
+        <a id="finalWa" href="#" target="_blank" rel="noopener" class="px-7 py-4 rounded-2xl bg-white text-slate-950 font-black"><i class="fa-brands fa-whatsapp text-brand-whatsapp ml-1"></i> שלחו וואטסאפ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-slate-800/80 bg-brand-dark/95 pt-12 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+    <div class="flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF9A44] via-[#FF6B00] to-[#B84300] p-[1.5px] shadow-glow-sm">
+        <div class="w-full h-full rounded-[14.5px] bg-gradient-to-b from-[#FF7B1C] to-[#D95300] flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+            <path d="M8.5 25.5C6.9 22.8 6.5 19.4 7.5 16.1C9.2 10.4 14.9 6.8 20.9 7.5C26.9 8.2 31.6 13.0 32.2 19.0C32.5 21.4 31.9 23.7 30.8 25.6" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 21L26.8 14.2" stroke="#070A10" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="2.6" fill="#070A10" stroke="white" stroke-width="1.4"/>
+            <path d="M7.5 28.5C11.5 26.2 16.2 25.2 21.5 25.5C26.2 25.8 30.2 27.1 33 28.8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="text-xl font-black brand-wordmark leading-none">אלעבודיה</div>
+        <div class="text-[11px] font-bold text-slate-400 tracking-[0.2em] mt-1">עסקי רכב • מכירה, קנייה ומימון</div>
+      </div>
+    </div>
+    <div data-social></div>
+    <a href="index.html" class="text-sm text-slate-300 hover:text-brand-orange underline">לאתר המלא ←</a>
+    <div class="text-sm text-slate-300">מוקד מכירות וייעוץ אישי: <a href="tel:0535600042" dir="ltr" class="text-brand-orange font-extrabold hover:underline">053-5600042</a></div>
+    <div class="text-xs text-slate-500">© 2026 אלעבודיה עסקי רכב. כל הזכויות שמורות.</div>
+  </div>
+</footer>
+
+<div class="fixed bottom-3 sm:bottom-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+  <div class="max-w-md mx-auto glass-header border border-white/15 rounded-2xl p-2 shadow-2xl pointer-events-auto flex gap-2">
+    <a id="dockWa" href="#" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 bg-brand-whatsapp text-slate-950 font-black py-3 rounded-xl"><i class="fa-brands fa-whatsapp text-xl"></i> וואטסאפ</a>
+    <a href="#lead" class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-brand-orange to-brand-orangeLight text-white font-extrabold py-3 rounded-xl"><i class="fa-solid fa-bolt"></i> קבלו הצעה</a>
+  </div>
+</div>
+
+<script src="site.js?v=9"></script>
 <script>
 function boot(DATA){
-function shade(hex,amt){let n=parseInt(hex.slice(1),16);const f=v=>Math.min(255,Math.max(0,v+amt));return'#'+((1<<24)+(f(n>>16)<<16)+(f((n>>8)&255)<<8)+f(n&255)).toString(16).slice(1);}
-function carSVG(color,body,uid){
-  const dark=shade(color,-45),light=shade(color,40);
-  const S={
-    sedan:["M30 128 Q28 104 52 98 L118 90 Q150 58 196 54 L276 54 Q312 56 340 88 L400 96 Q432 102 434 124 L434 136 Q434 146 424 146 L40 146 Q30 146 30 136Z","M132 90 Q158 66 198 64 L232 64 L232 90Z M242 64 L276 64 Q302 66 324 90 L242 90Z"],
-    suv:["M28 132 Q26 98 52 92 L104 84 Q128 46 170 42 L300 42 Q336 44 356 84 L404 90 Q434 96 436 122 L436 138 Q436 148 426 148 L38 148 Q28 148 28 138Z","M116 84 Q136 54 172 52 L226 52 L226 84Z M236 52 L298 52 Q326 54 342 84 L236 84Z"],
-    hatch:["M36 130 Q34 104 58 98 L120 90 Q148 56 194 52 L300 52 Q350 56 380 96 L398 102 Q420 108 420 126 L420 138 Q420 148 410 148 L46 148 Q36 148 36 138Z","M134 90 Q158 64 196 62 L236 62 L236 90Z M246 62 L298 62 Q334 66 360 96 L246 92Z"]};
-  const [b,g]=S[body]||S.sedan;
-  const wheel=cx=>`<circle cx="${cx}" cy="146" r="30" fill="#111318"/><circle cx="${cx}" cy="146" r="18" fill="url(#r${uid})"/><circle cx="${cx}" cy="146" r="5" fill="#2b2f36"/>`+[0,72,144,216,288].map(a=>`<line x1="${cx}" y1="146" x2="${cx+15*Math.cos(a*Math.PI/180)}" y2="${146+15*Math.sin(a*Math.PI/180)}" stroke="#555b66" stroke-width="3"/>`).join('');
-  return `<svg viewBox="0 0 464 190" xmlns="http://www.w3.org/2000/svg"><defs>
-  <linearGradient id="b${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-  <linearGradient id="g${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9bdd2"/><stop offset="1" stop-color="#26354a"/></linearGradient>
-  <radialGradient id="r${uid}"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#8d95a1"/></radialGradient></defs>
-  <ellipse cx="232" cy="176" rx="200" ry="10" fill="rgba(0,0,0,.25)"/>
-  <path d="${b}" fill="url(#b${uid})" stroke="${dark}" stroke-width="1.5"/><path d="${g}" fill="url(#g${uid})" opacity=".92"/>
-  <path d="M60 116 L410 116" stroke="${dark}" stroke-width="1.2" opacity=".5"/>
-  <rect x="412" y="106" width="20" height="9" rx="4" fill="#ffd27a"/><rect x="30" y="108" width="14" height="9" rx="4" fill="#d9363e"/>
-  ${wheel(110)}${wheel(358)}</svg>`;
-}
-const fmt=n=>"₪"+n.toLocaleString("he-IL");
-let FEATURED=[
-  {id:1,make:"סקודה",model:"סופרב L&K 4X4",year:2016,km:193000,hand:3,price:69999,tiktok:"7709229969649454357"},
-  {id:2,make:"סקודה",model:"סופרב 1.8 טורבו",year:2017,km:160000,hand:2,price:0,tiktok:"7708345016539811092"},
-  {id:3,make:"אינפיניטי",model:"Q50 Premium",year:2016,km:180000,hand:1,price:0,tiktok:"7706625100501552436"},
-  {id:4,make:"סקודה",model:"אוקטביה 1.4 TSI",year:2018,km:138000,hand:2,price:0,tiktok:"7700573481674476820"},
-];
-if(DATA&&DATA.cars.length) FEATURED=DATA.cars.slice().reverse().slice(0,4);
-document.getElementById("heroCar").innerHTML=carSVG("#ff6b2c","suv","hero");
-document.getElementById("sideCar").innerHTML=carSVG("#ffffff","sedan","side");
-document.getElementById("cars").innerHTML=FEATURED.map((c,i)=>`<div class="fcar reveal">
-  <div class="img"><img src="${c.imgs?(c.imgs[0]||NO_PHOTO):"images/lot/car"+c.id+"-cover.jpg"}" alt="${c.make} ${c.model}" loading="lazy"></div>
-  <h3>${c.make} ${c.model}</h3><div class="meta">${[c.year,c.km?c.km.toLocaleString("he-IL")+' ק"מ':"",c.hand?"יד "+c.hand:""].filter(Boolean).join(" · ")}${c.tiktok||c.tiktokLink?` · <a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener" style="background:none;padding:0;text-decoration:underline">סרטון ▶</a>`:""}</div>
-  <div class="row"><div class="pr">${c.price?fmt(c.price):"מחיר בשיחה"}<small>${c.price?"מחיר מבוקש":"התקשרו לפרטים"}</small></div>
-  <a href="https://wa.me/972535600042?text=${encodeURIComponent("מתעניין/ת ב"+c.make+" "+c.model+" "+c.year)}" target="_blank" rel="noopener">מעוניין/ת ←</a></div></div>`).join("");
-
-document.getElementById("leadForm").addEventListener("submit",e=>{
-  e.preventDefault();const f=e.target,v=[...f.querySelectorAll("input:not([type=radio])")].map(i=>i.value.trim());
-  const type=f.querySelector("input[name=t]:checked").value, budget=f.querySelector("select").value;
-  document.getElementById("waSend").href=waLink(`שלום, אני ${v[0]} (${v[1]}).
-מחפש/ת רכב: ${type}, תקציב ${budget}.
+const CARS=(DATA&&DATA.cars)||[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const cover=c=>(c.imgs&&c.imgs[0])||NO_PHOTO;
+const wa=waLink("היי אלעבודיה עסקי רכב, אני מחפש/ת רכב ואשמח להצעה");
+["#heroWa","#finalWa","#dockWa"].forEach(id=>$(id).href=wa);
+if(CARS[0]){$("#heroImg").src=cover(CARS[0]);$("#heroImg").alt=CARS[0].make+" "+CARS[0].model;}else $("#heroImg").src=NO_PHOTO;
+$("#stCars").textContent=CARS.length||"–";$("#stVideos").textContent=TIKTOK_VIDEOS.length+"+";
+$("#featured").innerHTML=CARS.slice(0,4).map(c=>`<a href="index.html#inventory" class="glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-brand-orange/60 transition-all group block">
+  <div class="relative aspect-[4/3] overflow-hidden bg-slate-900"><img src="${esc(cover(c))}" alt="${esc(c.make+" "+c.model)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+  <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-brand-dark/80 border border-white/10 text-xs font-bold">${esc(c.year)}${c.km?" • "+(+c.km).toLocaleString("he-IL")+" ק״מ":""}</span></div>
+  <div class="p-4"><h3 class="font-black text-white">${esc(c.make+" "+c.model)}</h3><div class="text-brand-orange font-extrabold mt-1">${c.price?Math.round(c.price).toLocaleString("he-IL")+" ₪":"מחיר בשיחה"}</div></div></a>`).join("");
+$("#leadForm").onsubmit=e=>{e.preventDefault();
+  const t=document.querySelector("input[name=t]:checked").value;
+  $("#waSend").href=waLink(`שלום, אני ${$("#lName").value.trim()} (${$("#lPhone").value.trim()}).
+מחפש/ת רכב: ${t}, תקציב ${$("#lBudget").value}.${$("#lTrade").checked?"\nיש לי רכב להחלפה (טרייד-אין).":""}
 אשמח להצעות מהמגרש.`);
-  f.style.display="none";document.getElementById("done").style.display="block";
-});
-
-let SOLD=[
-  {make:"טויוטה", model:"היילקס", year:2020, img:"sold1", good:"לבן, קשוח, מרשים ומלא נוכחות", chips:["טנדר","לבן"], tiktok:"7695388943201602824"},
-  {make:"מאזדה", model:"3 Spirit", year:2021, img:"sold3", good:"יד ראשונה פרטית – 63,000 ק״מ בלבד", chips:["יד ראשונה","2.0 בנזין"], tiktok:"7672813250085408020"},
-  {make:"מרצדס", model:"CLS 350", year:2013, img:"sold4", good:"יוקרה, עוצמה ועיצוב ספורטיבי", chips:["טסט 4/2027","יד 3"], tiktok:"7665776028651965717"},
-  {make:"סקודה", model:"סופרב Sportline 4X4", year:2018, img:"sold5", good:"280 כ״ס והנעה כפולה – נהיגה ברמה אחרת", chips:["יד ראשונה","163,000 ק״מ"], tiktok:"7655278495156800789"},
-  {make:"טויוטה", model:"קורולה", year:2014, img:"sold2", good:"אמינות, חיסכון וראש שקט", chips:["1.6 בנזין","יד 3"], tiktok:"7676789319499140372"},
-  {make:"סקודה", model:"אוקטביה 1.4 TSI", year:2018, img:"sold6", good:"רכב יפה, חסכוני וחזק", chips:["יד 2","143,000 ק״מ"], tiktok:"7657252284866268436"},
-];
-if(DATA&&DATA.sold.length) SOLD=DATA.sold;
-(()=>{
-  const track=document.querySelector("#soldTrack"), dots=document.querySelector("#soldDots");
-  track.innerHTML=SOLD.map(c=>`<article class="scard">
-    <div class="im"><img src="${c.src||(c.img?"images/sold/"+c.img+".jpg":NO_PHOTO)}" alt="${c.make} ${c.model} ${c.year} – נמכר" loading="lazy"><span class="stamp">נמכר ✓</span>${c.year?`<span class="yr">${c.year}</span>`:""}</div>
-    <div class="bd2"><h3>${c.make} ${c.model}</h3><div class="good">${c.good}</div>
-    <div class="chips2">${c.chips.map(x=>`<span>${x}</span>`).join("")}${c.tiktok||c.tiktokLink?`<span><a href="${c.tiktokLink||"https://www.tiktok.com/@aadel._.reata/video/"+c.tiktok}" target="_blank" rel="noopener">▶ טיקטוק</a></span>`:""}</div></div>
-  </article>`).join("");
-  dots.innerHTML=SOLD.map((_,i)=>`<button aria-label="רכב ${i+1}"></button>`).join("");
-  const cards=[...track.children], dotBtns=[...dots.children];
-  let idx=0, paused=false, visible=false, resumeT;
-  const go=i=>{idx=(i+cards.length)%cards.length;const c=cards[idx];
-    track.scrollTo({left:track.scrollLeft+(c.getBoundingClientRect().right-track.getBoundingClientRect().right)+parseFloat(getComputedStyle(track).paddingRight),behavior:"smooth"});
-    dotBtns.forEach((d,k)=>d.classList.toggle("on",k===idx));};
-  const hold=()=>{paused=true;clearTimeout(resumeT);resumeT=setTimeout(()=>paused=false,6000);};
-  document.querySelector("#soldNext").onclick=()=>{hold();go(idx+1);};
-  document.querySelector("#soldPrev").onclick=()=>{hold();go(idx-1);};
-  dotBtns.forEach((d,k)=>d.onclick=()=>{hold();go(k);});
-  ["pointerdown","wheel","touchstart","mouseenter","focusin"].forEach(ev=>track.addEventListener(ev,hold,{passive:true}));
-  track.addEventListener("scroll",()=>{const tr=track.getBoundingClientRect().right;let best=0,bd=1e9;cards.forEach((c,k)=>{const d=Math.abs(c.getBoundingClientRect().right-tr+parseFloat(getComputedStyle(track).paddingRight));if(d<bd){bd=d;best=k;}});idx=best;dotBtns.forEach((d,k)=>d.classList.toggle("on",k===idx));},{passive:true});
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:.3}).observe(track);
-  dotBtns[0].classList.add("on");
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(()=>{if(visible&&!paused&&!document.hidden)go(idx+1);},3200);
-})();
-
-/* reveal on scroll + counters */
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("vis");io.unobserve(en.target);}}),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,to=+el.dataset.count,t0=performance.now();
-  const tick=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString("he-IL")+(p===1&&to>1000?"+":"");if(p<1)requestAnimationFrame(tick);};
-  requestAnimationFrame(tick);co.unobserve(el);}),{threshold:.5});
-document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+  e.target.classList.add("hidden");$("#done").classList.remove("hidden");};
+renderTikTokGallery($("#videos"),DATA,6);renderReviews($("#reviews"),DATA);
 }
 loadSiteData().then(d=>{showMessages(d&&d.msgs);boot(d);});
 </script>
