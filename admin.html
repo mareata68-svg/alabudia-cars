@@ -175,7 +175,7 @@ function toast(t,err){const el=$("#toast");el.textContent=t;el.classList.toggle(
 function busy(t){$("#busy").classList.toggle("on",!!t);if(t)$("#busyTxt").textContent=t;}
 
 /* ---------- GitHub ---------- */
-function api(path,opt={}){return fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`,{...opt,cache:"no-store",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});}
+function api(path,opt={}){return fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path?"/"+path:""}`,{...opt,cache:"no-store",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}});}
 function b64Text(str){const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s);}
 function textB64(b64){const bin=atob(b64.replace(/\s/g,""));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
 async function getFile(path){const r=await api(`contents/${path}?ref=${BRANCH}&t=${Date.now()}`);if(r.status===404)return null;if(!r.ok)throw new Error(r.status);return r.json();}
