@@ -150,6 +150,17 @@
     "images/uploads/1796644847843-7-c9iq.jpg",
     "images/uploads/1796644849994-8-wjgn.jpg"
    ]
+  },
+  {
+   "make": "טויוטה",
+   "model": "היילקס",
+   "year": 2020,
+   "imgs": [
+    "images/sold/sold1.jpg"
+   ],
+   "tiktok": "7695388943201602824",
+   "feats": [],
+   "tags": []
   }
  ],
  "sold": [
@@ -202,29 +213,6 @@
      "images/lot/car4-4.jpg"
     ],
     "tiktok": "7700573481674476820"
-   }
-  },
-  {
-   "make": "טויוטה",
-   "model": "היילקס",
-   "year": 2020,
-   "src": "images/sold/sold1.jpg",
-   "good": "לבן, קשוח, מרשים ומלא נוכחות",
-   "chips": [
-    "טנדר",
-    "לבן"
-   ],
-   "tiktok": "7695388943201602824",
-   "car": {
-    "make": "טויוטה",
-    "model": "היילקס",
-    "year": 2020,
-    "imgs": [
-     "images/sold/sold1.jpg"
-    ],
-    "tiktok": "7695388943201602824",
-    "feats": [],
-    "tags": []
    }
   },
   {
