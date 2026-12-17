@@ -172,6 +172,34 @@
    "tiktok": "7665776028651965717",
    "feats": [],
    "tags": []
+  },
+  {
+   "make": "סקודה",
+   "model": "אוקטביה",
+   "year": 201,
+   "km": 171000,
+   "price": 44999,
+   "hand": 3,
+   "test": "10/2027",
+   "owner": "פרטית",
+   "gear": "אוטומטי",
+   "fuel": "בנזין",
+   "trim": "1400",
+   "color": "כסף",
+   "tiktok": "",
+   "hot": true,
+   "feats": [],
+   "tags": [],
+   "imgs": [
+    "images/uploads/1797528113648-1-qnxw.jpg",
+    "images/uploads/1797528116246-2-ho5y.jpg",
+    "images/uploads/1797528118851-3-gh8u.jpg",
+    "images/uploads/1797528120876-4-2q1r.jpg",
+    "images/uploads/1797528123621-5-ymtv.jpg",
+    "images/uploads/1797528125523-6-xi45.jpg",
+    "images/uploads/1797528128517-7-d4vh.jpg",
+    "images/uploads/1797528131293-8-40j9.jpg"
+   ]
   }
  ],
  "sold": [
